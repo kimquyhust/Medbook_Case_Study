@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbook Day 1 – Nguyễn Kim Quý</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+  /* Bố cục: một cột tài liệu chấm điểm; mỗi bước = khung câu hỏi của workbook + phần trả lời. Một giao diện sáng có chủ đích để in ấn. */
+  :root {
+    color-scheme: light;
+    --bg: #F3F5F6;
+    --surface: #FFFFFF;
+    --text: #142027;
+    --muted: #51616B;
+    --line: #D6DDE0;
+    --line-soft: #E7ECEE;
+    --accent: #0B6E60;
+    --accent-ink: #08584D;
+    --accent-soft: #E1F0EC;
+    --q-bg: #EDF1F3;
+    --yes: #1C6B45;  --yes-bg: #E2F2E9;
+    --no: #9C3510;   --no-bg: #FBE8DF;
+    --hitl: #1D4E89; --hitl-bg: #E3ECF8;
+    --hotl: #7A4C00; --hotl-bg: #FBEFD6;
+    --font-body: "Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif;
+    --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-block: 40px 72px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  p { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; }
+
+  /* ── Đầu trang ── */
+  .cover {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 32px;
+    display: grid;
+    gap: 20px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .cover h1 {
+    margin: 6px 0 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+  }
+  .id-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .id-grid div { padding: 12px 16px; border-right: 1px solid var(--line); }
+  .id-grid div:last-child { border-right: none; }
+  .id-grid dt { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .id-grid dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .context {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: grid;
+    gap: 8px;
+    font-size: 15px;
+    max-width: 100%;
+  }
+  .context ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+  /* ── Activity ── */
+  .activity {
+    margin-top: 48px;
+    display: grid;
+    gap: 6px;
+    padding: 22px 28px;
+    border-radius: 14px;
+    background: var(--text);
+    color: #F3F5F6;
+  }
+  .activity .eyebrow { color: #8ED6C6; }
+  .activity h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.25;
+  }
+
+  .step {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 28px;
+    display: grid;
+    gap: 16px;
+  }
+  .step-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .step-no {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .step h3 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; }
+  .sub { margin: 4px 0 0; font-size: 16px; font-weight: 700; }
+
+  .question {
+    background: var(--q-bg);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: grid;
+    gap: 2px;
+  }
+  .question .tag-q {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .question p { font-weight: 600; color: var(--text); }
+  .answer { max-width: 100%; }
+  .note { font-size: 14px; color: var(--muted); }
+
+  .qa { display: grid; gap: 8px; }
+  .qa + .qa { padding-top: 14px; border-top: 1px dashed var(--line); }
+
+  /* ── Bảng ── */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line-soft); }
+  th {
+    background: #F7F9FA;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td.k { font-weight: 600; min-width: 150px; }
+  td.rank { width: 64px; font-family: var(--font-display); font-weight: 700; font-size: 26px; color: var(--accent); line-height: 1.1; }
+
+  /* ── Nhãn ── */
+  .chip {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 2px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .chip.yes  { color: var(--yes);  background: var(--yes-bg); }
+  .chip.no   { color: var(--no);   background: var(--no-bg); }
+  .chip.hitl { color: var(--hitl); background: var(--hitl-bg); }
+  .chip.hotl { color: var(--hotl); background: var(--hotl-bg); }
+  .chip.ai   { color: var(--accent-ink); background: var(--accent-soft); }
+  .chip.auto { color: var(--hotl); background: var(--hotl-bg); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  .muted-dash { color: var(--muted); }
+  .cell-note { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+  ol.answers { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+  .rule {
+    display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+    padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px;
+  }
+
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .box { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; }
+  .box h4 { margin: 0; font-size: 15px; font-weight: 700; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .box ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+  .principles { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .principle { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); border-bottom: 1px solid var(--line-soft); }
+  .principle:last-child { border-bottom: none; }
+  .principle > * { padding: 12px 16px; }
+  .principle dt { background: #F7F9FA; font-weight: 600; color: var(--muted); }
+  .principle dd { margin: 0; }
+
+  .appendix {
+    margin-top: 56px;
+    display: grid;
+    gap: 6px;
+    padding: 20px 28px;
+    border-radius: 14px;
+    border: 2px solid var(--text);
+    background: var(--surface);
+  }
+  .appendix h2 { margin: 0; font-family: var(--font-display); font-size: 24px; }
+  .appendix p { color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 760px) {
+    .cover, .step { padding: 20px 18px; }
+    .activity, .appendix { padding: 18px 20px; }
+    .id-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .id-grid div:nth-child(2) { border-right: none; }
+    .id-grid div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .grid2 { grid-template-columns: minmax(0, 1fr); }
+    .principle { grid-template-columns: minmax(0, 1fr); }
+    td.k { min-width: 120px; }
+  }
+
+  @media print {
+    :root { --bg: #FFFFFF; }
+    body { font-size: 10.5pt; }
+    .page { max-width: none; padding: 0; }
+    .cover, .step, .appendix { border-color: #BFC8CC; }
+    .activity { background: #FFFFFF; color: var(--text); border: 2px solid var(--text); }
+    .activity .eyebrow { color: var(--accent); }
+    .activity.next, .appendix { break-before: page; }
+    .step, .table-wrap, .box, .qa, .principle { break-inside: avoid; }
+    .table-wrap { overflow: visible; }
+    .chip, .tag, .step-no, .context, .question, th, .principle dt { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="cover">
+  <div>
+    <p class="eyebrow">Workbook Day 1 · Bài làm cá nhân</p>
+    <h1>Activity 1 &amp; 2: Thông tin xuyên suốt SDLC và mô hình cộng tác Human–AI</h1>
+  </div>
+  <dl class="id-grid">
+    <div><dt>Sinh viên</dt><dd>Nguyễn Kim Quý</dd></div>
+    <div><dt>MSSV</dt><dd>20262131M</dd></div>
+    <div><dt>Case study</dt><dd>MedBook – Danh sách chờ</dd></div>
+    <div><dt>Ngày</dt><dd>19/11/2026</dd></div>
+  </dl>
+  <div class="context">
+    <p><b>Bối cảnh:</b> các câu trả lời áp dụng cho chức năng “Quản lý linh hoạt thay đổi lịch khám và danh sách chờ” trên hệ thống MedBook. Vì đây là lĩnh vực y tế, bài làm chọn lập trường thận trọng: AI chỉ tự quyết ở việc rủi ro thấp, dễ khôi phục; mọi việc liên quan đến production do con người phê duyệt và thực hiện.</p>
+    <ul>
+      <li>Một slot được đưa vào tập slot khả dụng trong 3 trường hợp: hủy lịch, staff mở lại slot đã chặn, staff tạo slot mới.</li>
+      <li>Khoá transaction hiện có chỉ bảo vệ việc đặt appointment vào slot; luồng đề xuất/chấp nhận của danh sách chờ cần quy tắc tranh chấp riêng.</li>
+    </ul>
+  </div>
+</header>
+
+<!-- ═════════════════════════ ACTIVITY 1 ═════════════════════════ -->
+<div class="activity">
+  <p class="eyebrow">Activity 1 · 20 phút</p>
+  <h2>Phân tích quy trình SDLC hiện tại và các điểm đứt gãy thông tin</h2>
+</div>
+
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 1</span><h3>Chọn 3 thông tin quan trọng nhất cho mỗi bước chuyển phase</h3></div>
+  <div class="question">
+    <span class="tag-q">Câu hỏi</span>
+    <p>Nếu chỉ được chọn 3 thông tin quan trọng nhất để chuyển sang phase tiếp theo làm input cho AI, hãy lựa chọn cho từng bước chuyển và giải thích.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bước chuyển</th><th>3 thông tin chọn</th><th>Vì sao</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="k">1) Requirement → Design</td>
+          <td><div class="tags"><span class="tag">Business rules</span><span class="tag">Functional requirements</span><span class="tag">Business constraints</span></div></td>
+          <td>Architect cần biết hệ thống làm gì, theo luật nào và bị giới hạn ở đâu. Luật chọn bệnh nhân (ưu tiên, thời gian chờ, chuyên khoa) và thời hạn phản hồi quyết định thiết kế. Ràng buộc “không tích hợp SMS/email” buộc thông báo phải nằm trong ứng dụng.</td>
+        </tr>
+        <tr>
+          <td class="k">2) Design → Development</td>
+          <td><div class="tags"><span class="tag">API Contracts</span><span class="tag">Database Schema</span><span class="tag">Design Constraints</span></div></td>
+          <td>Hai mục đầu cho biết cần code cái gì. Design Constraints giữ AI viết đúng hệ thống hiện có: không ORM, đúng 3 tầng Route–Service–Repository, và nêu rõ quy tắc tranh chấp cho luồng đề xuất/chấp nhận.</td>
+        </tr>
+        <tr>
+          <td class="k">3) Development → Testing</td>
+          <td><div class="tags"><span class="tag">Source code + danh sách thay đổi</span><span class="tag">API/Database change notes</span><span class="tag">Known Limitations</span></div></td>
+          <td>Tester cần biết chính xác cái gì đã thay đổi và cái gì chưa làm; exception handling được ghi trong change notes. Acceptance criteria không phải đầu ra của Development: chúng được trace từ phase Requirement và luôn đi kèm handoff này.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 2</span><h3>Ba tình huống</h3></div>
+  <div class="question">
+    <span class="tag-q">Câu hỏi</span>
+    <p>Developer, Tester, Architect cần thông tin nào nhất? Điều gì xảy ra với kết quả từ AI nếu không có hoặc không đủ?</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tình huống</th><th>Cần nhất</th><th>Nếu thiếu hoặc không đủ</th></tr></thead>
+      <tbody>
+        <tr><td class="k">1) Developer</td><td>Design Constraints + Business rules</td><td>AI sinh code chạy được nhưng sai: chỉ xử lý 1 trong 3 sự kiện đưa slot vào tập slot khả dụng, và mặc định khoá đặt lịch hiện có là đủ nên hai bệnh nhân có thể cùng chấp nhận một đề xuất.</td></tr>
+        <tr><td class="k">2) Tester</td><td>Acceptance criteria (gồm edge case) + danh sách thay đổi</td><td>Chỉ test happy path; bỏ sót hết thời hạn phản hồi, tất cả đều từ chối, đề xuất sai chuyên khoa, bệnh nhân đã có lịch trùng giờ.</td></tr>
+        <tr><td class="k">3) Architect</td><td>Business rules + Business constraints</td><td>Thiết kế quá mức (message queue, SMS gateway) trái với ràng buộc, hoặc thiếu thành phần (không có cơ chế xử lý khi hết thời hạn phản hồi).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 3</span><h3>03 thông tin quan trọng nhất cần duy trì xuyên suốt SDLC</h3></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Hạng</th><th>Thông tin</th><th>Vì sao</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td class="k">Business rules</td><td>Mọi phase đều cần: Architect thiết kế theo nó, Developer hiện thực nó, Tester kiểm chứng nó. Sai luật thì sai từ đầu đến cuối.</td></tr>
+        <tr><td class="rank">2</td><td class="k">Acceptance criteria</td><td>Là định nghĩa chung về “thế nào là đúng” cho BA, Developer, Tester và Technical Lead.</td></tr>
+        <tr><td class="rank">3</td><td class="k">Design Constraints / Architecture Decision</td><td>Giữ các AI khác nhau tạo ra kết quả nhất quán với hệ thống đang chạy. Khác với API contract, Design Constraints tương đối ổn định và được dùng chung giữa các tính năng; một tính năng mới vẫn có thể bổ sung constraint hoặc ADR.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 4</span><h3>Thảo luận</h3></div>
+  <div class="qa">
+    <div class="question"><span class="tag-q">Câu hỏi 1</span><p>Trong SDLC, phase nào tạo ra nhiều thông tin quan trọng nhất? Tại sao?</p></div>
+    <p class="answer"><b>Requirement Analysis.</b> Mọi phase sau đều suy ra từ đây, nên sai ở đây sẽ lan xuống toàn bộ.</p>
+  </div>
+  <div class="qa">
+    <div class="question"><span class="tag-q">Câu hỏi 2</span><p>Thông tin nào dễ bị mất nhất khi chuyển giao giữa các phase?</p></div>
+    <p class="answer"><b>Business rules dạng edge case và lý do của các quyết định.</b> Chúng thường nằm trong đầu người hoặc trong đoạn chat, không nằm trong artifact.</p>
+  </div>
+  <div class="qa">
+    <div class="question"><span class="tag-q">Câu hỏi 3</span><p>Nguyên nhân lớn nhất khiến các nhóm phát triển phải rework là gì?</p></div>
+    <p class="answer"><b>Requirement mơ hồ hoặc thiếu,</b> lại không được truyền đầy đủ sang phase sau.</p>
+  </div>
+  <div class="qa">
+    <div class="question"><span class="tag-q">Câu hỏi 4</span><p>Khi mỗi phase dùng một AI Assistant khác nhau, AI nào gặp khó khăn nhất? Tại sao?</p></div>
+    <p class="answer"><b>AI của Tester.</b> Nó đứng cuối chuỗi, nhận thông tin đã qua nhiều lần chuyển giao và thường chỉ có code, không có yêu cầu gốc.</p>
+  </div>
+</section>
+
+<!-- ═════════════════════════ ACTIVITY 2 ═════════════════════════ -->
+<div class="activity next">
+  <p class="eyebrow">Activity 2 · 30 phút</p>
+  <h2>Thiết kế mô hình Human-AI Collaboration cho SDLC</h2>
+</div>
+
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 1</span><h3>AI nên tham gia ở đâu</h3></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Hoạt động</th><th>Mức tham gia của AI</th><th>Ghi chú</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Phân tích yêu cầu</td><td><span class="chip ai">AI hỗ trợ</span></td><td>Đặt câu hỏi làm rõ, tìm edge case</td></tr>
+        <tr><td class="k">Sinh User Story</td><td><span class="chip ai">AI hỗ trợ</span></td><td>BA chốt</td></tr>
+        <tr><td class="k">Đề xuất kiến trúc</td><td><span class="chip ai">AI hỗ trợ</span></td><td>Đưa phương án kèm trade-off</td></tr>
+        <tr><td class="k">Sinh API</td><td><span class="chip ai">AI hỗ trợ</span></td><td>Theo contract đã duyệt</td></tr>
+        <tr><td class="k">Sinh mã nguồn</td><td><span class="chip ai">AI hỗ trợ</span></td><td>Theo design constraints</td></tr>
+        <tr><td class="k">Sinh Unit Test</td><td><span class="chip ai">AI hỗ trợ</span></td><td>MedBook hiện dùng HTTP integration test với PostgreSQL thật, nên hiểu là automated tests</td></tr>
+        <tr><td class="k">Code Review</td><td><span class="chip ai">AI hỗ trợ</span></td><td>Lớp quét thêm, không thay người duyệt</td></tr>
+        <tr><td class="k">Security Review</td><td><span class="chip ai">AI hỗ trợ</span></td><td>Lớp quét thêm, không thay người duyệt</td></tr>
+        <tr><td class="k">Sinh tài liệu</td><td><span class="chip auto">AI có thể tự động</span></td><td>Rủi ro thấp, dễ sửa</td></tr>
+        <tr><td class="k">Release lên production</td><td><span class="chip ai">AI hỗ trợ</span></td><td>Chỉ viết release note, phân tích log, đề xuất hành động; con người phê duyệt và thực hiện</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="qa">
+    <div class="question"><span class="tag-q">Câu hỏi 1</span><p>Hoạt động nào AI mang lại nhiều giá trị nhất?</p></div>
+    <p class="answer"><b>Phân tích yêu cầu</b> (phát hiện chỗ mơ hồ, edge case sớm) và <b>sinh automated tests</b> (tiết kiệm nhiều công nhất).</p>
+  </div>
+  <div class="qa">
+    <div class="question"><span class="tag-q">Câu hỏi 2</span><p>Hoạt động nào AI có nhiều rủi ro nhất?</p></div>
+    <p class="answer"><b>Sinh mã nguồn và test</b> (chạy được, pass nhưng sai requirement) và <b>Security Review</b> (AI bỏ sót lỗ hổng tạo cảm giác an toàn giả).</p>
+  </div>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 2</span><h3>Human-AI Responsibility Matrix</h3></div>
+  <div class="question">
+    <span class="tag-q">Câu hỏi</span>
+    <p>Với mỗi phase của SDLC: AI chịu trách nhiệm gì? Human chịu trách nhiệm gì? Vì sao?</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Phase</th><th>AI responsibility</th><th>Human responsibility</th><th>Vì sao?</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Requirement Analysis</td><td>Phân tích yêu cầu, chỉ ra chỗ mơ hồ, soạn nháp user story và acceptance criteria</td><td>Xác nhận với stakeholder, chốt business rules</td><td>Trách nhiệm nghiệp vụ thuộc về con người</td></tr>
+        <tr><td class="k">Design</td><td>Đề xuất 2–3 phương án kèm trade-off</td><td>Architect chọn và phê duyệt, đối chiếu với kiến trúc hiện có</td><td>Kiến trúc là quyết định dài hạn, khó đảo ngược</td></tr>
+        <tr><td class="k">Development</td><td>Sinh code theo design constraints</td><td>Review và chịu trách nhiệm phần code được merge</td><td>AI không nắm hết ngữ cảnh hệ thống</td></tr>
+        <tr><td class="k">Testing</td><td>Sinh và tự động chạy automated tests</td><td>QA/Developer review test design, assertion và độ phủ acceptance criteria trước khi merge</td><td>Test do AI sinh có thể pass nhưng kiểm sai</td></tr>
+        <tr><td class="k">Code Review</td><td>Quét lỗi, code smell, lỗ hổng bảo mật</td><td>Phê duyệt cuối cùng</td><td>Người approve là người chịu trách nhiệm</td></tr>
+        <tr><td class="k">Deployment</td><td>Viết release note, phân tích log, đề xuất hành động</td><td>Phê duyệt và thực hiện deploy/rollback</td><td>Tác động trực tiếp tới bệnh nhân</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 3</span><h3>Quyết định nào AI không nên thay thế con người</h3></div>
+  <p class="note">Nguyên tắc phân loại: AI chỉ tự quyết khi việc đó rủi ro thấp, dễ khôi phục và không thay đổi nghiệp vụ.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Lĩnh vực</th><th>AI có thể quyết định</th><th>AI chỉ đề xuất</th><th>Human quyết định</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="k">Requirement Engineering</td>
+          <td><span class="muted-dash">–</span></td>
+          <td><div class="tags"><span class="tag">Làm rõ yêu cầu</span><span class="tag">Sinh user stories</span><span class="tag">Sinh acceptance criteria</span></div></td>
+          <td><div class="tags"><span class="tag">Ưu tiên trong Backlog</span><span class="tag">Thay đổi business rules</span><span class="tag">Chấp nhận requirement</span></div></td>
+        </tr>
+        <tr>
+          <td class="k">System Design</td>
+          <td><span class="muted-dash">–</span></td>
+          <td><div class="tags"><span class="tag">Đề xuất kiến trúc</span><span class="tag">Thiết kế API</span><span class="tag">Thiết kế Database</span></div></td>
+          <td><div class="tags"><span class="tag">Chọn công nghệ</span><span class="tag">Thiết kế Security</span><span class="tag">Phê duyệt Architecture</span></div></td>
+        </tr>
+        <tr>
+          <td class="k">Development</td>
+          <td><div class="tags"><span class="tag">Sinh tài liệu kĩ thuật</span></div></td>
+          <td><div class="tags"><span class="tag">Sinh mã nguồn</span><span class="tag">Refactoring</span><span class="tag">Chỉnh sửa code hiện có</span></div></td>
+          <td><div class="tags"><span class="tag">Merge Pull request</span></div><span class="cell-note">Phê duyệt và merge PR vào protected main</span></td>
+        </tr>
+        <tr>
+          <td class="k">Testing &amp; QA</td>
+          <td><div class="tags"><span class="tag">Sinh test data</span><span class="tag">Đánh giá Test Coverage</span></div></td>
+          <td><div class="tags"><span class="tag">Sinh test cases</span><span class="tag">Phát hiện bug</span></div></td>
+          <td><div class="tags"><span class="tag">Đóng bug</span><span class="tag">Quyết định approve phiên bản</span></div></td>
+        </tr>
+        <tr>
+          <td class="k">Code Review &amp; Security</td>
+          <td><div class="tags"><span class="tag">Phát hiện code smell</span></div></td>
+          <td><div class="tags"><span class="tag">Đề xuất Refactoring</span><span class="tag">Phát hiện Security Vulnerability</span></div></td>
+          <td><div class="tags"><span class="tag">Chấp nhận Security Risk</span><span class="tag">Phê duyệt Code Review</span></div></td>
+        </tr>
+        <tr>
+          <td class="k">Deployment &amp; Operations</td>
+          <td><div class="tags"><span class="tag">Sinh Release Note</span></div></td>
+          <td><div class="tags"><span class="tag">Đề xuất thời điểm Release</span></div></td>
+          <td><div class="tags"><span class="tag">Triển khai Production</span><span class="tag">Rollback phiên bản</span><span class="tag">Xử lý Incident</span><span class="tag">Phê duyệt Hotfix</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="rule"><b>Commit trực tiếp vào main branch:</b> <span class="chip no">Không cho phép</span> <span>Human chỉ phê duyệt và merge PR vào protected main.</span></div>
+
+  <div class="qa">
+    <div class="question"><span class="tag-q">Q1</span><p>Phase nào AI có thể tự động hoá nhiều nhất? Phase nào cần sự tham gia của con người nhiều nhất? Vì sao?</p></div>
+    <p class="answer">AI tự động hoá được nhiều nhất ở <b>Testing</b> (test data, đánh giá coverage). Con người cần tham gia nhiều nhất ở <b>Requirement</b> và <b>Deployment</b>, vì đây là hai đầu chịu trách nhiệm về nghiệp vụ và về tác động thực tế.</p>
+  </div>
+  <div class="qa">
+    <div class="question"><span class="tag-q">Q2</span><p>Ranking 3 quyết định quan trọng nhất luôn phải do con người chịu trách nhiệm. Giải thích.</p></div>
+    <ol class="answers">
+      <li><b>Chấp nhận requirement / thay đổi business rules:</b> quyết định hệ thống đối xử với bệnh nhân thế nào.</li>
+      <li><b>Chấp nhận Security Risk:</b> liên quan dữ liệu bệnh nhân, cần người chịu trách nhiệm pháp lý.</li>
+      <li><b>Triển khai Production và Rollback:</b> ảnh hưởng ngay tới người dùng thật.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 4</span><h3>Phân biệt Human-in-the-loop và Human-on-the-loop</h3></div>
+  <p class="sub">4.1 Xác định mô hình phù hợp với từng tình huống</p>
+  <p class="note">Cột “Mô hình” phân loại tình huống đúng như workbook mô tả; cột “Áp dụng cho MedBook” là lựa chọn của bài làm.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tình huống</th><th>Mô hình</th><th>Áp dụng cho MedBook</th></tr></thead>
+      <tbody>
+        <tr><td>AI sinh user story, BA kiểm tra trước khi sử dụng</td><td><span class="chip hitl">Human in the loop</span></td><td><span class="chip yes">Có</span></td></tr>
+        <tr><td>AI sinh Acceptance criteria, BA phê duyệt</td><td><span class="chip hitl">Human in the loop</span></td><td><span class="chip yes">Có</span></td></tr>
+        <tr><td>AI đề xuất kiến trúc, Architect phê duyệt</td><td><span class="chip hitl">Human in the loop</span></td><td><span class="chip yes">Có</span></td></tr>
+        <tr><td>AI sinh mã nguồn, Developer review trước khi merge</td><td><span class="chip hitl">Human in the loop</span></td><td><span class="chip yes">Có</span></td></tr>
+        <tr><td>AI review Pull request, Developer chỉ kiểm tra các cảnh báo</td><td><span class="chip hotl">Human on the loop</span></td><td><span class="chip yes">Có</span><span class="cell-note">PR vẫn cần người phê duyệt</span></td></tr>
+        <tr><td>AI sinh unit test, Developer chỉ xem khi test thất bại</td><td><span class="chip hotl">Human on the loop</span></td><td><span class="chip no">Không</span><span class="cell-note">AI được sinh và tự chạy test, nhưng QA/Developer review test design, assertion và độ phủ acceptance criteria trước khi merge</span></td></tr>
+        <tr><td>AI tự động sinh tài liệu kỹ thuật</td><td><span class="chip hotl">Human on the loop</span></td><td><span class="chip yes">Có</span></td></tr>
+        <tr><td>AI tự động deploy Production</td><td><span class="chip hotl">Human on the loop</span></td><td><span class="chip no">Không</span><span class="cell-note">Con người phê duyệt và thực hiện deploy</span></td></tr>
+        <tr><td>AI tự động rollback khi phát hiện lỗi</td><td><span class="chip hotl">Human on the loop</span></td><td><span class="chip no">Không</span><span class="cell-note">AI phân tích log và đề xuất; con người quyết định rollback</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="sub">4.2 Điều kiện để chuyển từ HITL sang HOTL</p>
+  <div class="question">
+    <span class="tag-q">Câu hỏi</span>
+    <p>Điều kiện nào cần được đáp ứng trước khi một hoạt động có thể chuyển từ Human-in-the-loop sang Human-on-the-loop? 3 tiêu chí quan trọng nhất là gì?</p>
+  </div>
+  <p><b>Tiêu chí được chọn:</b></p>
+  <div class="tags"><span class="tag">Có cơ chế Audit Log</span><span class="tag">Có khả năng Rollback khi xảy ra lỗi</span><span class="tag">Có quy trình kiểm soát chất lượng</span><span class="tag">Quyết định có mức độ rủi ro thấp</span><span class="tag">Quyết định dễ khôi phục nếu sai</span></div>
+  <p><b>3 tiêu chí quan trọng nhất:</b></p>
+  <ol class="answers">
+    <li><b>Quyết định có mức độ rủi ro thấp:</b> AI chính xác đến đâu vẫn có lúc sai, nên chỉ những nơi hậu quả nhỏ mới bỏ bước duyệt.</li>
+    <li><b>Quyết định dễ khôi phục nếu sai:</b> sai mà sửa nhanh được thì con người có thể giám sát thay vì duyệt từng lần.</li>
+    <li><b>Có cơ chế Audit Log:</b> log hoạt động của AI trong quy trình SDLC (AI nhận context gì, sinh ra gì, ai đã duyệt), không phải audit log pháp lý của sản phẩm. Giám sát chỉ có nghĩa khi truy vết được AI đã làm gì và vì sao.</li>
+  </ol>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="step-no">Deliverable</span><h3>Tổng hợp theo yêu cầu deliverable của Activity 2</h3></div>
+  <p class="note">Mục 1 (Human-AI Responsibility Matrix) ở Bước 2; mục 2 (3 quyết định luôn do Human quyết định) ở Q2 của Bước 3.</p>
+  <div class="grid2">
+    <div class="box">
+      <h4>3. Ba hoạt động luôn cần <span class="chip hitl">Human in the loop</span></h4>
+      <ol>
+        <li>Phê duyệt acceptance criteria / requirement</li>
+        <li>Phê duyệt kiến trúc</li>
+        <li>Review mã nguồn và automated tests (test design, assertion, độ phủ acceptance criteria) trước khi merge</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h4>4. Ba hoạt động cần chuyển sang <span class="chip hotl">Human on the loop</span></h4>
+      <ol>
+        <li>Sinh tài liệu kỹ thuật</li>
+        <li>Sinh test data và báo cáo test coverage</li>
+        <li>AI review Pull request (Developer xử lý các cảnh báo; PR vẫn do người phê duyệt)</li>
+      </ol>
+    </div>
+  </div>
+  <p class="sub">5. AI Governance Principles</p>
+  <dl class="principles">
+    <div class="principle"><dt>AI chỉ được phép tự động quyết định khi</dt><dd>quyết định đó rủi ro thấp, dễ khôi phục và được ghi log hoạt động AI.</dd></div>
+    <div class="principle"><dt>Các quyết định liên quan đến nghiệp vụ phải</dt><dd>do con người có thẩm quyền phê duyệt.</dd></div>
+    <div class="principle"><dt>Các quyết định liên quan đến kiến trúc, chất lượng và an toàn phải</dt><dd>được con người review trước khi áp dụng (Human-in-the-loop); deploy và rollback do con người phê duyệt và thực hiện.</dd></div>
+    <div class="principle"><dt>Mọi quyết định do AI thực hiện cần</dt><dd>được ghi log, truy vết và giải thích được.</dd></div>
+    <div class="principle"><dt>Trong trường hợp AI và con người có kết quả khác nhau</dt><dd>con người quyết định cuối cùng và ghi lại lý do để cải thiện quy trình.</dd></div>
+  </dl>
+</section>
+
+<!-- ═════════════════════════ PHỤ LỤC ═════════════════════════ -->
+<div class="appendix">
+  <h2>Phụ lục – Phân tích bổ sung</h2>
+  <p>Không thuộc câu hỏi chấm trực tiếp; bổ sung cho mục tiêu của Activity 1 và Bước 1 của Activity 2.</p>
+</div>
+
+<section class="step">
+  <div class="step-head"><span class="step-no">Phụ lục A</span><h3>Bản đồ artifact và các điểm context drift</h3></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Phase</th><th>Artifact</th><th>Người tạo</th><th>Người nhận</th><th>Hình thức bàn giao</th><th>Context có thể bị mất</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Requirement Analysis</td><td>Business goals, business rules, user stories, acceptance criteria, priority</td><td>Business Analyst</td><td>Architect, Developer, Tester</td><td>Tài liệu yêu cầu, ticket trong backlog</td><td>Edge case, lý do ưu tiên, các con số chưa chốt (X phút, thang ưu tiên y tế)</td></tr>
+        <tr><td class="k">Design</td><td>Architecture decision, API contracts, database schema, design constraints</td><td>Architect</td><td>Developer, Tester</td><td>Tài liệu thiết kế, ADR</td><td>Lý do chọn phương án, ràng buộc ngầm của hệ thống hiện có</td></tr>
+        <tr><td class="k">Development</td><td>Source code, danh sách thay đổi đã implement, API/DB change notes, known limitations</td><td>Developer</td><td>Tester, Technical Lead</td><td>Pull request kèm mô tả</td><td>Giả định kỹ thuật, phần chưa làm, hành vi khi lỗi</td></tr>
+        <tr><td class="k">Testing</td><td>Test cases, kết quả chạy test, danh sách bug</td><td>Tester</td><td>Developer, Technical Lead</td><td>Test report, bug tracker</td><td>Test nào kiểm acceptance criteria nào</td></tr>
+        <tr><td class="k">Review / Release</td><td>Review report, quyết định release, release note</td><td>Technical Lead</td><td>Team, bệnh viện</td><td>Biên bản review, release note</td><td>Lý do chấp nhận một rủi ro còn tồn đọng</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><b>Các điểm context drift cụ thể:</b></p>
+  <ol class="answers">
+    <li><b>Requirement → Design:</b> BA chỉ ghi “ưu tiên theo mức độ y tế” và “phản hồi trong X phút” mà không chốt thang ưu tiên và giá trị X; Architect hoặc AI tự giả định, có thể bỏ sót cơ chế xử lý khi hết hạn.</li>
+    <li><b>Design → Development:</b> thiết kế không liệt kê đủ 3 sự kiện đưa slot vào tập slot khả dụng; AI của Developer chỉ gắn xử lý vào luồng hủy lịch.</li>
+    <li><b>Design → Development:</b> thiết kế không nêu quy tắc khi hai đề xuất hoặc hai lần chấp nhận xảy ra cùng lúc; AI mặc định coi khoá đặt lịch hiện có là đủ.</li>
+    <li><b>Development → Testing:</b> Tester chỉ nhận code, không nhận acceptance criteria và known limitations; test pass nhưng không phát hiện lỗi đề xuất sai chuyên khoa.</li>
+  </ol>
+  <p class="answer"><b>Vì sao dùng các AI tool riêng biệt làm output không nhất quán:</b> mỗi AI chỉ thấy phần người dùng dán vào, không có nguồn thông tin chung; chỗ thiếu thông tin, mỗi AI tự lấp bằng giả định riêng (AI của BA hiểu “ưu tiên” là mức độ bệnh, AI của Developer hiểu là ai đăng ký trước); kết quả là thuật ngữ lệch nhau và không truy vết được output nào dựa trên yêu cầu nào.</p>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="step-no">Phụ lục B</span><h3>AI Opportunity theo phase</h3></div>
+  <p class="note">Vai trò AI: <b>Assistant</b> làm việc nhỏ theo yêu cầu cụ thể · <b>Copilot</b> sinh bản nháp lớn để người review · <b>Collaborator</b> phân tích và phản biện cùng con người.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Phase</th><th>Vai trò AI</th><th>Giá trị AI tạo ra</th><th>Context cần cung cấp</th><th>Pain point nếu thiếu context</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Requirements</td><td><span class="chip ai">Collaborator</span></td><td>Tìm chỗ mơ hồ, edge case, câu hỏi cần hỏi stakeholder</td><td>Yêu cầu gốc, PRD và business rules hiện có</td><td>Không tự biết chính sách ưu tiên y tế của bệnh viện hay giá trị X phút</td></tr>
+        <tr><td class="k">Design</td><td><span class="chip ai">Collaborator</span></td><td>Đề xuất 2–3 phương án kèm trade-off</td><td>Kiến trúc hiện có, ADR, ràng buộc không tích hợp ngoài, 3 sự kiện đưa slot vào tập slot khả dụng</td><td>Đề xuất lệch hệ thống đang chạy (queue, ORM, dịch vụ ngoài)</td></tr>
+        <tr><td class="k">Development</td><td><span class="chip hitl">Copilot</span></td><td>Sinh code đúng convention, nhanh</td><td>API contract, database schema, design constraints, code mẫu cùng tầng</td><td>Không biết quy tắc tranh chấp của luồng đề xuất/chấp nhận nếu không được nêu</td></tr>
+        <tr><td class="k">Testing</td><td><span class="chip hitl">Copilot</span></td><td>Sinh test cases và test data từ acceptance criteria, gồm edge case</td><td>Acceptance criteria, danh sách thay đổi, known limitations, loại test đang dùng</td><td>Test pass nhưng kiểm sai requirement hoặc thiếu assertion</td></tr>
+        <tr><td class="k">Operations</td><td><span class="chip hotl">Assistant</span></td><td>Soạn release note, phân tích log, đề xuất hành động</td><td>Danh sách thay đổi, log, quy trình vận hành</td><td>Không quyết định được deploy hay rollback; MedBook hiện chưa có production deployment thật</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

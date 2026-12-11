@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbook Day 2 – Nguyễn Kim Quý</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+  /* Bố cục giống Workbook Day 1: một cột tài liệu chấm điểm; mỗi bước = khung câu hỏi của workbook + phần trả lời. Giao diện sáng có chủ đích để in ấn. */
+  :root {
+    color-scheme: light;
+    --bg: #F3F5F6;
+    --surface: #FFFFFF;
+    --text: #142027;
+    --muted: #51616B;
+    --line: #D6DDE0;
+    --line-soft: #E7ECEE;
+    --accent: #0B6E60;
+    --accent-ink: #08584D;
+    --accent-soft: #E1F0EC;
+    --q-bg: #EDF1F3;
+    --yes: #1C6B45;  --yes-bg: #E2F2E9;
+    --no: #9C3510;   --no-bg: #FBE8DF;
+    --hitl: #1D4E89; --hitl-bg: #E3ECF8;
+    --hotl: #7A4C00; --hotl-bg: #FBEFD6;
+    --font-body: "Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif;
+    --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-block: 40px 72px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  p { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; }
+
+  /* ── Đầu trang ── */
+  .cover {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 32px;
+    display: grid;
+    gap: 20px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .cover h1 {
+    margin: 6px 0 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.15;
+  }
+  .id-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .id-grid div { padding: 12px 16px; border-right: 1px solid var(--line); }
+  .id-grid div:last-child { border-right: none; }
+  .id-grid dt { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .id-grid dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .context {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: grid;
+    gap: 8px;
+    font-size: 15px;
+    max-width: 100%;
+  }
+  .context ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+  /* ── Activity ── */
+  .activity {
+    margin-top: 48px;
+    display: grid;
+    gap: 6px;
+    padding: 22px 28px;
+    border-radius: 14px;
+    background: var(--text);
+    color: #F3F5F6;
+  }
+  .activity .eyebrow { color: #8ED6C6; }
+  .activity h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.25;
+  }
+  .activity p.lead { font-size: 15px; color: #C9D3D7; }
+
+  .step {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 28px;
+    display: grid;
+    gap: 16px;
+  }
+  .step-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .step-no {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .step h3 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; }
+  .sub { margin: 4px 0 0; font-size: 16px; font-weight: 700; }
+
+  .question {
+    background: var(--q-bg);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: grid;
+    gap: 2px;
+  }
+  .question .tag-q {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .question p { font-weight: 600; color: var(--text); }
+  .answer { max-width: 100%; }
+  .note { font-size: 14px; color: var(--muted); }
+
+  .qa { display: grid; gap: 8px; }
+  .qa + .qa { padding-top: 14px; border-top: 1px dashed var(--line); }
+
+  /* ── Bảng ── */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line-soft); }
+  th {
+    background: #F7F9FA;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td.k { font-weight: 600; min-width: 150px; }
+  td.id { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.rank { width: 64px; font-family: var(--font-display); font-weight: 700; font-size: 26px; color: var(--accent); line-height: 1.1; }
+  tr.group td { background: #F7F9FA; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
+  table.dense { font-size: 14px; }
+  table.dense th, table.dense td { padding: 9px 12px; }
+
+  /* ── Nhãn ── */
+  .chip {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 2px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .chip.yes  { color: var(--yes);  background: var(--yes-bg); }
+  .chip.no   { color: var(--no);   background: var(--no-bg); }
+  .chip.hitl { color: var(--hitl); background: var(--hitl-bg); }
+  .chip.hotl { color: var(--hotl); background: var(--hotl-bg); }
+  .chip.ai   { color: var(--accent-ink); background: var(--accent-soft); }
+  .chip.line { color: var(--muted); background: var(--surface); border: 1px solid var(--line); }
+  .src { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  .muted-dash { color: var(--muted); }
+  .cell-note { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+  /* Ô dành cho quyết định của Human, chưa điền */
+  .pending {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 6px;
+    border: 1.5px dashed var(--no);
+    color: var(--no);
+    background: var(--surface);
+    white-space: nowrap;
+  }
+
+  ol.answers { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+  ul.plain { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+  .rule {
+    display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+    padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px;
+  }
+
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .box { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; }
+  .box h4 { margin: 0; font-size: 15px; font-weight: 700; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .box ol, .box ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+  .checkpoint { border: 1px solid var(--hitl-bg); background: #F6F9FD; border-radius: 10px; padding: 14px 18px; display: grid; gap: 8px; }
+  .checkpoint h4 { margin: 0; font-size: 14px; font-weight: 700; color: var(--hitl); letter-spacing: 0.04em; text-transform: uppercase; }
+  .checkpoint ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; }
+  .checkpoint li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 6px; }
+  .checkpoint li::before { content: "☑"; color: var(--yes); font-weight: 700; }
+  .checkpoint .approved { font-size: 14px; font-weight: 600; color: var(--yes); }
+  .decision { font-weight: 600; color: var(--hitl); }
+  .checkpoint .ai-check { display: block; font-size: 14px; color: var(--muted); }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+  .flow .tag { font-weight: 600; }
+  .flow .arrow { color: var(--muted); }
+
+  .appendix {
+    margin-top: 56px;
+    display: grid;
+    gap: 6px;
+    padding: 20px 28px;
+    border-radius: 14px;
+    border: 2px solid var(--text);
+    background: var(--surface);
+  }
+  .appendix h2 { margin: 0; font-family: var(--font-display); font-size: 24px; }
+  .appendix p { color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 760px) {
+    .cover, .step { padding: 20px 18px; }
+    .activity, .appendix { padding: 18px 20px; }
+    .id-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .id-grid div:nth-child(2) { border-right: none; }
+    .id-grid div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .grid2 { grid-template-columns: minmax(0, 1fr); }
+    td.k { min-width: 120px; }
+  }
+
+  @media print {
+    :root { --bg: #FFFFFF; }
+    body { font-size: 10.5pt; }
+    .page { max-width: none; padding: 0; }
+    .cover, .step, .appendix { border-color: #BFC8CC; }
+    .activity { background: #FFFFFF; color: var(--text); border: 2px solid var(--text); }
+    .activity .eyebrow { color: var(--accent); }
+    .activity p.lead { color: var(--muted); }
+    .appendix { break-before: page; }
+    .box, .qa, .checkpoint { break-inside: avoid; }
+    tr { break-inside: avoid; }
+    .table-wrap { overflow: visible; }
+    .chip, .tag, .step-no, .context, .question, th, tr.group td, .checkpoint, .pending { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="cover">
+  <div>
+    <p class="eyebrow">Workbook Day 2 · Bài làm cá nhân</p>
+    <h1>Activity 1 &amp; 2: Requirement Discovery và Architecture Design cho chức năng Waiting List</h1>
+  </div>
+  <dl class="id-grid">
+    <div><dt>Sinh viên</dt><dd>Nguyễn Kim Quý</dd></div>
+    <div><dt>MSSV</dt><dd>20262131M</dd></div>
+    <div><dt>Case study</dt><dd>MedBook – Danh sách chờ</dd></div>
+    <div><dt>Ngày</dt><dd>25–26/11/2026</dd></div>
+  </dl>
+  <div class="context">
+    <p><b>Bối cảnh:</b> chức năng <i>Dynamic Appointment Rescheduling &amp; Waiting List Management</i> trên MedBook. Bài làm giữ lập trường của Day 1: <b>AI hỗ trợ khám phá và cấu trúc yêu cầu, Human xác nhận ý định nghiệp vụ và phê duyệt.</b> Hiện trạng hệ thống được đối chiếu với mã nguồn (<code>context/boi-canh-chung/</code>, mã <code>HT-…</code>), không chỉ dựa vào mô tả trong đề.</p>
+    <p><b>Quyết định đã chốt từ trước, giữ nhất quán trong toàn bài:</b></p>
+    <ul>
+      <li><b>Day 1:</b> slot vào tập slot khả dụng trong 3 trường hợp (hủy lịch, staff mở lại slot đã chặn, staff tạo slot mới); thông báo chỉ trong ứng dụng, không tích hợp SMS/email; luồng đề xuất/chấp nhận cần quy tắc tranh chấp riêng.</li>
+      <li><b>Day 2 (Human, 25/11):</b> thời hạn phản hồi X = <b>15 phút</b>, cấu hình được; gửi đề xuất <b>tuần tự</b>, mỗi slot tối đa 1 đề xuất đang chờ; MVP <b>chỉ</b> lấp slot cho danh sách chờ, không dời lịch đang có. Sau khi review, tôi chấp nhận các phương án mặc định còn lại của Clarification Log, chốt xử lý các gap ở Bước 5 và chốt MoSCoW ở Bước 6.</li>
+      <li><b>Day 2 – Activity 2 (Human, 26/11):</b> chọn phương án <b>A, đồng bộ trong giao dịch</b>; không đổi request / response của 16 endpoint cũ; staff không được mở lại slot đang giữ; thời hạn X dưới 30 phút; bệnh nhân chọn hình thức khám khi chấp nhận; chấp nhận các rủi ro còn lại đã nêu ở Bước 5.1; US-06, US-08 vào phạm vi WB-3 kèm AC.</li>
+    </ul>
+    <p class="note">Nhãn nguồn: <span class="src">[WB-2]</span> đề bài · <span class="src">[HT]</span> hiện trạng có dẫn chứng code · <span class="src">[H-D1]</span> quyết định Day 1 · <span class="src">[H-D2]</span> quyết định Day 2 (Activity 1) · <span class="src">[H-D3]</span> → <span class="src">[H-D9]</span> quyết định Activity 2 theo từng bước · <span class="src">[ĐX]</span> phương án do AI đề xuất, đã được tôi chấp nhận ngày 25/11. Chữ <span class="decision">xanh đậm</span> là quyết định của tôi.</p>
+  </div>
+</header>
+
+<!-- ═════════════════════════ ACTIVITY 1 ═════════════════════════ -->
+<div class="activity">
+  <p class="eyebrow">Activity 1 · 35 phút</p>
+  <h2>AI-Driven Requirement Discovery: khám phá và xây dựng yêu cầu cho chức năng mới của MedBook</h2>
+  <p class="lead">AI đóng vai AI-Assisted Business Analyst. Đầu ra là Requirement Package làm đầu vào cho Activity 2.</p>
+</div>
+
+<!-- ───── BƯỚC 1 ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 1</span><h3>Build Business Context &amp; Business Problem Canvas</h3></div>
+  <div class="question">
+    <span class="tag-q">Nhiệm vụ</span>
+    <p>Xác định mục tiêu nghiệp vụ, quy trình hiện tại liên quan, pain points, stakeholder, phạm vi thay đổi, giả định và thông tin còn thiếu; tổng hợp thành Business Problem Canvas. Không sinh User Story hay giải pháp; chỉ dùng thông tin trong case study.</p>
+  </div>
+
+  <p class="sub">1.1 Quy trình hiện tại liên quan (đối chiếu với code)</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Thực tế trong MedBook</th><th>Nguồn</th></tr></thead>
+      <tbody>
+        <tr><td class="id">1</td><td>Bệnh nhân hoặc staff hủy lịch: lịch → <code>cancelled</code>, slot → <code>available</code>, trong cùng một transaction</td><td><span class="src">[HT-BR-09]</span></td></tr>
+        <tr><td class="id">2</td><td>Slot hiện lại trong danh sách giờ trống; <b>ai đặt trước thì được</b>, không có cơ chế ưu tiên</td><td><span class="src">[HT-BR-05, 12]</span></td></tr>
+        <tr><td class="id">3</td><td>Danh sách chờ <b>không tồn tại trong hệ thống</b>; nhân viên giữ ngoài hệ thống và tự gọi điện/nhắn tin</td><td><span class="src">[WB-2] [HT]</span></td></tr>
+        <tr><td class="id">4</td><td>Hai đường khác cũng làm slot khả dụng: staff mở lại slot đã chặn, staff tạo slot mới</td><td><span class="src">[HT-BR-14, 15] [H-D1]</span></td></tr>
+        <tr><td class="id">5</td><td>Không có thông báo dưới bất kỳ hình thức nào (in-app, email, SMS)</td><td><span class="src">[HT]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="sub">1.2 Đề WB-2 mô tả hiện trạng khác hệ thống thật</p>
+  <p class="note">Đây là thông tin quan trọng nhất của Bước 1: nếu tin phần "Hiện trạng" của đề, AI sẽ giả định có sẵn những thứ để tái sử dụng mà thực tế không có.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Đề WB-2 nói đã có</th><th>Thực tế</th><th>Hệ quả cho requirement</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Đổi lịch</td><td><span class="chip no">Không có</span></td><td>Không có gì để tái sử dụng cho phần "rescheduling"</td></tr>
+        <tr><td class="k">Thông báo lịch khám</td><td><span class="chip no">Không có</span></td><td>Thông báo phải xây mới hoàn toàn</td></tr>
+        <tr><td class="k">Actor Admin</td><td><span class="chip no">Không có</span> chỉ patient và staff</td><td>Không có story Admin trong MVP</td></tr>
+        <tr><td class="k">Luật "không đặt hai lịch trùng giờ"</td><td><span class="chip no">Không có</span> đặt được 2 lịch cùng giờ <span class="src">[HT-GAP-03]</span></td><td>Luật loại ứng viên trùng giờ là <b>luật mới</b></td></tr>
+        <tr><td class="k">"Lịch đã xác nhận phải thông báo bác sĩ"</td><td><span class="chip no">Không có</span> bác sĩ không đăng nhập</td><td>Không thực hiện được trong phạm vi hiện tại</td></tr>
+        <tr><td class="k">Quản lý bệnh nhân / bác sĩ</td><td><span class="chip hotl">Một phần</span> chỉ đọc, dữ liệu từ seed</td><td>Không có chỗ lưu mức ưu tiên y tế</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="sub">1.3 Pain points và Stakeholders</p>
+  <div class="grid2">
+    <div class="box">
+      <h4>Pain points</h4>
+      <ol>
+        <li><b>Staff:</b> rà danh sách, so sánh, gọi từng người, xử lý phản hồi, cập nhật lịch thủ công; tốn thời gian và dễ sai (gọi nhầm, hứa trùng một slot cho hai người) <span class="src">[WB-2]</span></li>
+        <li><b>Bệnh viện:</b> khung giờ trống bị bỏ phí; tỷ lệ sử dụng lịch thấp <span class="src">[WB-2]</span></li>
+        <li><b>Patient:</b> chờ lâu dù có slot trống; ca cần khám gấp có thể bị người nhanh tay chiếm slot <span class="src">[WB-2] [HT-BR-05]</span></li>
+        <li><b>Doctor:</b> lịch có chỗ trống không được lấp (gián tiếp; bác sĩ không dùng hệ thống)</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h4>Stakeholders</h4>
+      <ul>
+        <li><b>Patient trong danh sách chờ</b>: nhận và phản hồi đề xuất</li>
+        <li><b>Patient hủy lịch</b>: hành động hủy kích hoạt chức năng</li>
+        <li><b>Medical Staff</b> (điều phối, lễ tân, trưởng ca): đưa bệnh nhân vào danh sách, theo dõi kết quả</li>
+        <li><b>Doctor</b>: chỉ là dữ liệu, không đăng nhập</li>
+        <li><b>Ban quản lý bệnh viện</b>: chốt luật ưu tiên và chỉ tiêu</li>
+        <li><b>Đội phát triển / Technical Lead</b>: không phá chức năng đang chạy</li>
+        <li><s>Admin</s>: không tồn tại trong hệ thống</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="sub">1.4 Business Problem Canvas</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Nội dung</th><th>Kết quả</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Business Problem</td><td>Lịch khám thay đổi đột ngột (hủy lịch, bác sĩ đổi lịch, bệnh viện điều chỉnh) tạo ra slot trống trong khi vẫn còn bệnh nhân chờ khám. MedBook không có danh sách chờ và không có cơ chế lấp slot; nhân viên làm thủ công toàn bộ. <span class="src">[WB-2]</span></td></tr>
+        <tr><td class="k">Pain Points</td><td>Staff điều phối thủ công tốn thời gian, dễ sai · bệnh nhân chờ lâu, ca gấp không được ưu tiên · slot bị bỏ phí · chất lượng dịch vụ không ổn định.</td></tr>
+        <tr><td class="k">Business Goal</td><td>Tự động xác định bệnh nhân phù hợp; đề xuất khung giờ phù hợp; giảm thời gian điều phối; tăng tỷ lệ sử dụng lịch khám; cải thiện trải nghiệm bệnh nhân. <span class="src">[WB-2]</span></td></tr>
+        <tr><td class="k">Stakeholders</td><td>Patient (chờ và hủy), Medical Staff, Doctor (gián tiếp), Ban quản lý, đội phát triển.</td></tr>
+        <tr><td class="k">Expected Value</td><td>Staff không phải gọi điện từng người; slot trống được lấp trong vài chục phút thay vì bị bỏ phí; người cần gấp được ưu tiên theo luật minh bạch, không phụ thuộc ai nhanh tay; mọi đề xuất và phản hồi có dấu vết trong hệ thống.</td></tr>
+        <tr><td class="k">In Scope</td><td>(1) Staff đưa bệnh nhân vào danh sách chờ (chuyên khoa, bác sĩ mong muốn nếu có, mức ưu tiên). (2) Phát hiện slot khả dụng ở <b>3 sự kiện</b> <span class="src">[H-D1]</span>. (3) Chọn <b>một</b> bệnh nhân phù hợp nhất theo ưu tiên y tế, thời gian chờ, chuyên khoa/bác sĩ. (4) Gửi đề xuất; chấp nhận hoặc từ chối trong <b>15 phút</b> <span class="src">[H-D2]</span>. (5) Từ chối hoặc hết hạn thì chuyển người kế tiếp; hết người thì slot về đặt bình thường. (6) Xử lý xung đột lịch. (7) Thông báo <b>trong ứng dụng</b>.</td></tr>
+        <tr><td class="k">Out of Scope</td><td>Dời lịch đang có sang slot sớm hơn <span class="src">[H-D2]</span> · SMS/email/push <span class="src">[H-D1]</span> · bệnh nhân tự đăng ký danh sách chờ · thông báo cho bác sĩ · vai trò Admin · hồ sơ bệnh án · đổi cơ chế xác thực demo · sửa lỗi hiện trạng không liên quan.</td></tr>
+        <tr><td class="k">Constraints</td><td>Giữ nguyên 16 endpoint và 14 test (chỉ <b>thêm</b> endpoint) · chỉ <code>express</code>, <code>pg</code> · route → service → repository, service không gọi service · SQL tham số hóa · đổi trạng thái slot trong transaction có khóa dòng và unique index · mọi luật có mã và nguồn quyết định · tài liệu trước, code sau · test suy từ AC · lỗi tiếng Việt không lộ SQL · chạy bằng một lệnh <code>docker compose up</code>. <span class="src">[HT] 10</span></td></tr>
+        <tr><td class="k">Success Criteria</td><td>Đo theo 7 ngày gần nhất <span class="src">[ĐX]</span>: (1) tỷ lệ slot khả dụng được lấp qua danh sách chờ; (2) thời gian trung vị từ lúc slot khả dụng đến lúc có người nhận; (3) số cuộc gọi thủ công của staff; (4) số sự cố hai người cùng giữ một slot, hoặc đề xuất sai chuyên khoa hay trùng giờ: mục tiêu = 0. <b>Ngưỡng cho (1)–(3) chưa có</b>, cần ban quản lý chốt (Q15).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="checkpoint">
+    <h4>Human checkpoint · Bước 1</h4>
+    <p class="approved">Đã duyệt · Nguyễn Kim Quý · 25/11/2026</p>
+    <ul>
+      <li><span>Business Context phản ánh đúng bài toán? <span class="ai-check">hiện trạng đã sửa theo code thay vì theo đề (1.2).</span></span></li>
+      <li><span>Có thông tin nghiệp vụ quan trọng bị bỏ sót? <span class="ai-check">đã bổ sung 2 sự kiện ngoài hủy lịch theo Day 1.</span></span></li>
+      <li><span>Giả định nào cần xác nhận với stakeholder? <span class="ai-check">chuyển toàn bộ sang Clarification Log (Q1–Q24).</span></span></li>
+      <li><span>Canvas đủ để chuyển sang Requirement Clarification? <span class="ai-check">đủ; Success Criteria còn chờ ngưỡng số.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───── BƯỚC 2 ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 2</span><h3>Requirement Clarification Log</h3></div>
+  <div class="question">
+    <span class="tag-q">Nhiệm vụ</span>
+    <p>Phân tích Business Context, xác định Information Gaps, đề xuất câu hỏi cần làm rõ với stakeholder: thiếu gì, vì sao quan trọng, ai xác nhận. Không đề xuất giải pháp, không sinh User Story, không giả định Business Rule chưa xác nhận.</p>
+  </div>
+  <p class="note"><span class="chip yes">Answered</span> Human hoặc đề bài đã quyết · <span class="chip no">Open</span> chưa có phương án. Các câu có nhãn <span class="src">[ĐX]</span> ban đầu ở trạng thái Proposed; tôi đã review và <b>chấp nhận</b> ngày 25/11 (R-04). Bệnh viện cần xác nhận lại trước khi go-live.</p>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>ID</th><th>Thông tin còn thiếu</th><th>Câu hỏi cần làm rõ</th><th>Vì sao quan trọng</th><th>Stakeholder</th><th>Câu trả lời / Quyết định</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="id">Q1</td><td>Thứ tự khi cùng mức ưu tiên</td><td>Nhiều bệnh nhân cùng mức ưu tiên thì ưu tiên theo tiêu chí nào?</td><td>Quyết định ai khám trước; phải minh bạch, lặp lại được</td><td>Medical Staff</td><td>Mức độ khẩn cấp, sau đó thời gian đăng ký vào danh sách chờ <span class="src">[WB-2]</span>; nếu vẫn bằng nhau thì theo mã đăng ký <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q2</td><td>Giá trị X</td><td>Bệnh nhân có bao nhiêu phút để phản hồi?</td><td>Quyết định slot bị treo bao lâu; cần cơ chế hết hạn</td><td>Medical Staff, Ban quản lý</td><td><b>15 phút</b>, cấu hình được <span class="src">[H-D2]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q3</td><td>Gửi một hay nhiều người</td><td>Gửi tuần tự 1 người, hay nhiều người, ai nhận trước thì được?</td><td>Công bằng theo ưu tiên y tế; độ phức tạp tranh chấp</td><td>Medical Staff, Ban quản lý</td><td><b>Tuần tự</b>, mỗi slot tối đa 1 đề xuất đang chờ <span class="src">[H-D2]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q4</td><td>Nghĩa của "Rescheduling"</td><td>MVP có dời lịch đang có sang slot sớm hơn không?</td><td>Có thì phạm vi lớn hơn nhiều</td><td>Ban quản lý</td><td><b>Không</b>; chỉ danh sách chờ <span class="src">[H-D2]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q5</td><td>Sự kiện kích hoạt</td><td>Chỉ hủy lịch, hay cả mở lại và tạo slot mới?</td><td>Thiếu một sự kiện thì slot đó không bao giờ được lấp tự động</td><td>Medical Staff</td><td><b>3 sự kiện</b>: hủy lịch (kể cả lịch đã xác nhận), mở lại slot đã chặn, tạo slot mới <span class="src">[H-D1]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q6</td><td>Kênh thông báo</td><td>Trong ứng dụng, SMS hay email?</td><td>Có tích hợp ngoài không; ràng buộc dependency</td><td>Ban quản lý, Tech Lead</td><td><b>Chỉ trong ứng dụng</b> <span class="src">[H-D1]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q7</td><td>Thang ưu tiên y tế</td><td>Có mấy mức? Ai gán, gán khi nào?</td><td>Hệ thống <b>không có</b> dữ liệu y tế nào; thiếu thì luật chọn không chạy</td><td>Medical Staff</td><td>3 mức Khẩn &gt; Cao &gt; Thường; staff gán khi đưa vào danh sách, đổi được <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q8</td><td>Ai đưa vào danh sách chờ</td><td>Bệnh nhân tự đăng ký hay staff thêm?</td><td>Tự đăng ký thì ai gán mức ưu tiên?</td><td>Medical Staff</td><td>Chỉ staff thêm <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q9</td><td>Lịch trùng giờ</td><td>Ứng viên đã có lịch trùng giờ thì sao?</td><td>Đề xuất slot không đến được là làm phiền và mất lượt người sau</td><td>Medical Staff</td><td>Áp luật "không đặt hai lịch trùng giờ" <span class="src">[WB-2]</span>: bỏ qua, xét người kế tiếp; kiểm lại lúc chấp nhận. Chỉ áp cho luồng danh sách chờ <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q10</td><td>"Phù hợp chuyên khoa/bác sĩ"</td><td>Bắt buộc cùng chuyên khoa? Chọn bác sĩ cụ thể thì sao?</td><td>Quyết định tập ứng viên của một slot</td><td>Medical Staff</td><td>Bắt buộc cùng chuyên khoa; nếu đã chọn bác sĩ thì chỉ nhận slot của bác sĩ đó <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q11</td><td>Giữ chỗ slot</td><td>Trong 15 phút chờ, slot có được giữ cho người được đề xuất không?</td><td>Không giữ thì "Chấp nhận" có thể trượt; giữ thì slot tạm ẩn khỏi đặt thường</td><td>Medical Staff, Ban quản lý</td><td>Giữ chỗ; hết đề xuất mà không ai nhận thì trả về đặt bình thường <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q12</td><td>Hậu quả từ chối / không phản hồi</td><td>Có bị gỡ khỏi danh sách? Có được đề xuất lại đúng slot đó?</td><td>Công bằng; số lần bị làm phiền</td><td>Medical Staff</td><td>Vẫn ở danh sách, giữ thời gian đăng ký; không đề xuất lại đúng slot đó <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q13</td><td>Nhiều slot cùng lúc</td><td>Một người có nhận 2 đề xuất cùng lúc không? Slot nào xét trước?</td><td>Tránh một người giữ nhiều slot</td><td>Medical Staff</td><td>Tối đa 1 đề xuất đang chờ / bệnh nhân; slot giờ sớm hơn xét trước <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q14</td><td>Slot sắp tới giờ</td><td>Slot bắt đầu trong ít phút nữa có tạo đề xuất không?</td><td>Đề xuất 15 phút cho slot bắt đầu sau 10 phút là vô nghĩa</td><td>Medical Staff</td><td>Không tạo nếu slot bắt đầu trong vòng dưới 30 phút hoặc đã qua <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q15</td><td>Ngưỡng thành công</td><td>Tỷ lệ lấp, thời gian lấp, số cuộc gọi cần đạt mức nào?</td><td>Không có ngưỡng thì không kết luận được đạt mục tiêu</td><td>Ban quản lý</td><td>Chưa có; AI chỉ đề xuất chỉ số, không tự đặt ngưỡng</td><td><span class="chip no">Open</span></td></tr>
+        <tr><td class="id">Q16</td><td>Quyền riêng tư</td><td>Bệnh nhân có thấy mức ưu tiên, vị trí hàng chờ, người khác?</td><td>Mức ưu tiên là thông tin sức khỏe nhạy cảm</td><td>Ban quản lý, Medical Staff</td><td>Bệnh nhân chỉ thấy đề xuất và mục chờ của mình, không thấy ưu tiên, vị trí, người khác <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q17</td><td>Kết quả chấp nhận</td><td>Lịch tạo ra "chờ xác nhận" hay "đã xác nhận"?</td><td>Có tái sử dụng luồng xác nhận của staff không</td><td>Medical Staff</td><td>"Chờ xác nhận" như đặt thường; mục chờ chuyển đã đáp ứng <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q18</td><td>Slot đổi khi đang có đề xuất</td><td>Staff chặn lại hoặc đổi giờ slot đang có đề xuất thì sao?</td><td>Bệnh nhân có thể nhận một slot không còn đúng</td><td>Medical Staff</td><td>Đề xuất bị thu hồi; không chuyển người kế tiếp <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q19</td><td>Múi giờ</td><td>Giờ slot hiểu theo múi giờ nào?</td><td>Server chạy UTC; luật 15/30 phút lệch 7 tiếng <span class="src">[HT-GAP-23]</span></td><td>Technical Lead</td><td>Giờ Việt Nam <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q20</td><td>Trùng mục chờ</td><td>Một người có nhiều mục chờ cùng chuyên khoa?</td><td>Trùng mục thì được đề xuất gấp đôi</td><td>Medical Staff</td><td>Tối đa 1 mục đang hoạt động / bệnh nhân / chuyên khoa <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q21</td><td>Rời danh sách</td><td>Bệnh nhân tự rời được? Staff gỡ / đổi ưu tiên được?</td><td>Người đã khám nơi khác vẫn bị đề xuất là lãng phí slot</td><td>Medical Staff</td><td>Bệnh nhân tự rời; staff gỡ và đổi ưu tiên; đề xuất đang chờ bị thu hồi <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q22</td><td>Thông báo bác sĩ</td><td>Đề có luật "thông báo bác sĩ" nhưng bác sĩ không đăng nhập?</td><td>Mâu thuẫn đề bài và hệ thống <span class="src">[HT-GAP-21]</span></td><td>Ban quản lý</td><td>Ngoài phạm vi MVP <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q23</td><td>Staff được báo gì</td><td>Staff cần thấy những sự kiện nào?</td><td>"Thông báo đầy đủ cho tất cả các bên"</td><td>Medical Staff</td><td>Trạng thái mục chờ, đề xuất (chờ / nhận / từ chối / hết hạn / thu hồi), slot hết ứng viên <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+        <tr><td class="id">Q24</td><td>Staff can thiệp lựa chọn</td><td>Staff có chọn tay người khác thay hệ thống không?</td><td>Tính minh bạch của luật chọn</td><td>Medical Staff, Ban quản lý</td><td>Không trong MVP; điều chỉnh qua mức ưu tiên <span class="src">[ĐX]</span></td><td><span class="chip yes">Answered</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>Tổng hợp:</b> 23 Answered (7 câu chốt từ đầu: Q1–Q6, Q9; 16 câu Proposed được chấp nhận sau review) · 1 Open (Q15: ngưỡng thành công, chờ ban quản lý).</p>
+
+  <div class="checkpoint">
+    <h4>Human checkpoint · Bước 2</h4>
+    <p class="approved">Đã duyệt · Nguyễn Kim Quý · 25/11/2026</p>
+    <ul>
+      <li><span>Review và hoàn thiện Clarification Log. <span class="ai-check">24 câu, mỗi câu có lý do và stakeholder; đã thêm Q19 (múi giờ), Q22 (mâu thuẫn đề bài).</span></span></li>
+      <li><span>Bổ sung câu còn thiếu, loại câu không phù hợp.</span></li>
+      <li><span>Thu thập Answer/Decision. <span class="ai-check">16 câu Proposed đã được chấp nhận; Q15 giữ Open.</span></span></li>
+      <li><span>Cập nhật log, chuyển sang User Stories.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───── KẾT QUẢ: BUSINESS RULES ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Kết quả Bước 2</span><h3>Business Rules của chức năng</h3></div>
+  <p class="note">Mỗi luật có mã ổn định và nguồn quyết định. Luật có nguồn <span class="src">[ĐX]</span> đã được tôi chấp nhận ngày 25/11; bệnh viện cần xác nhận lại trước khi go-live. Các luật hiện có của hệ thống (HT-BR-03, 05, 07–10, 14–16) <b>giữ nguyên</b>; luật mới không được mâu thuẫn với chúng.</p>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>Mã</th><th>Luật</th><th>Nguồn</th><th>Trạng thái</th></tr></thead>
+      <tbody>
+        <tr><td class="id">BR-01</td><td>Slot <b>trở nên khả dụng</b> khi: (a) lịch của slot bị hủy, (b) staff mở lại slot đã chặn, (c) staff tạo slot mới. Mỗi lần như vậy hệ thống tìm ứng viên. Thêm bệnh nhân vào danh sách chờ <b>không</b> phải sự kiện kích hoạt (R-05)</td><td><span class="src">[H-D1]</span> Q5</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-02</td><td>Ứng viên: có mục chờ đang hoạt động, <b>cùng chuyên khoa</b>; nếu đã chọn bác sĩ thì chỉ slot của bác sĩ đó</td><td><span class="src">[WB-2] [ĐX]</span> Q10</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-03</td><td>Loại: (a) đã có lịch trùng giờ (chỉ áp cho luồng danh sách chờ, R-03); (b) đang giữ một đề xuất khác; (c) đã từ chối / để hết hạn đề xuất cho đúng slot này</td><td>(a) <span class="src">[WB-2]</span> · (b)(c) <span class="src">[ĐX]</span></td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-04</td><td>Chọn <b>một</b> người: ưu tiên y tế giảm dần → thời gian vào danh sách tăng dần → mã mục chờ. Không ngẫu nhiên</td><td><span class="src">[WB-2]</span> Q1</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-05</td><td>3 mức ưu tiên Khẩn &gt; Cao &gt; Thường; staff gán và đổi được</td><td><span class="src">[ĐX]</span> Q7</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-06</td><td>Mỗi slot tại một thời điểm có <b>tối đa 1</b> đề xuất đang chờ phản hồi</td><td><span class="src">[H-D2]</span> Q3</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-07</td><td>Hạn phản hồi <b>15 phút</b> kể từ khi tạo, cấu hình được; quá hạn thì đề xuất hết hạn</td><td><span class="src">[H-D2]</span> Q2</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-08</td><td>Chấp nhận chỉ thành công khi đề xuất là <b>của người gọi</b>, còn chờ, chưa quá hạn, slot vẫn giữ cho nó, và không trùng giờ. Nhận đồng thời thì tối đa một thành công; không bao giờ có 2 lịch hoạt động trên một slot</td><td><span class="src">[WB-2] [HT-BR-07, 08]</span></td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-09</td><td>Chấp nhận thì tạo lịch <b>chờ xác nhận</b>; mục chờ chuyển đã đáp ứng</td><td><span class="src">[ĐX]</span> Q17</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-10</td><td>Từ chối / hết hạn: chọn ứng viên kế tiếp; bệnh nhân vẫn ở danh sách với thời gian đăng ký cũ</td><td><span class="src">[WB-2]</span> · giữ trong danh sách <span class="src">[ĐX]</span></td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-11</td><td>Slot có đề xuất đang chờ thì không đặt trực tiếp được và không hiện là trống. Hệ quả này với luồng hủy lịch là thay đổi có chủ ý (R-12)</td><td><span class="src">[ĐX]</span> Q11</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-12</td><td>Hết ứng viên: slot trở về đặt bình thường</td><td><span class="src">[WB-2] [ĐX]</span></td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-13</td><td>Không đề xuất slot đã qua hoặc bắt đầu trong vòng dưới 30 phút</td><td><span class="src">[ĐX]</span> Q14</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-14</td><td>Bệnh nhân chỉ xem / phản hồi đề xuất và mục chờ <b>của mình</b>; kiểm tra ở tầng nghiệp vụ</td><td><span class="src">[HT] 10</span></td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-15</td><td>Thu hồi đề xuất khi slot bị chặn / đổi giờ (không chuyển người), hoặc khi bệnh nhân rời / bị gỡ (chuyển người)</td><td><span class="src">[ĐX]</span> Q18, Q21</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-16</td><td>Nhiều slot khả dụng cùng lúc: xử lý độc lập, giờ sớm hơn trước</td><td><span class="src">[ĐX]</span> Q13</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-17</td><td>Thông báo <b>chỉ trong ứng dụng</b>: bệnh nhân thấy đề xuất kèm thời gian còn lại; staff thấy trạng thái và slot hết ứng viên</td><td><span class="src">[H-D1]</span> · nội dung <span class="src">[ĐX]</span></td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-18</td><td>Mục chờ: chuyên khoa và mức ưu tiên bắt buộc, bác sĩ tùy chọn; 1 mục hoạt động / bệnh nhân / chuyên khoa</td><td><span class="src">[ĐX]</span> Q8, Q20</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-19</td><td>Bệnh nhân tự rời; staff gỡ và đổi mức ưu tiên</td><td><span class="src">[ĐX]</span> Q21</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-20</td><td>Bệnh nhân không thấy mức ưu tiên, vị trí hàng chờ, người khác</td><td><span class="src">[ĐX]</span> Q16</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-21</td><td>So giờ slot với "bây giờ" theo giờ Việt Nam</td><td><span class="src">[ĐX]</span> Q19</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-22</td><td>Staff không chọn tay ứng viên trong MVP</td><td><span class="src">[ĐX]</span> Q24</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-23</td><td>Chấp nhận thất bại vì bệnh nhân đã có lịch trùng giờ thì đề xuất coi như <b>từ chối</b>, chuyển người kế tiếp ngay</td><td><span class="src">[H-D2]</span> R-07</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-24</td><td>Đổi mức ưu tiên <b>không</b> reset thời điểm vào danh sách chờ</td><td><span class="src">[H-D2]</span> R-16</td><td><span class="chip yes">Đã chốt</span></td></tr>
+        <tr><td class="id">BR-25</td><td><i>(Yêu cầu phi chức năng)</i> Từ lúc đề xuất hết hạn đến khi người kế tiếp nhận đề xuất: <b>≤ 60 giây</b>; theo dõi tỷ lệ hết hạn như một chỉ số vận hành</td><td><span class="src">[H-D2]</span> R-06</td><td><span class="chip yes">Đã chốt</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ───── BƯỚC 3 ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 3</span><h3>User Story Backlog</h3></div>
+  <div class="question">
+    <span class="tag-q">Nhiệm vụ</span>
+    <p>Dựa trên Canvas và Clarification Log, xây User Stories nhóm theo actor (Patient, Doctor, Medical Staff, System Administrator). Mỗi story một mục tiêu; không tự quyết Business Rule; đánh dấu story phụ thuộc Assumption / Open Question; ưu tiên story cho MVP.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>ID</th><th>Actor</th><th>User Story</th><th>Business Value</th><th>Assumption / Open Question</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="5">Medical Staff</td></tr>
+        <tr><td class="id">US-01</td><td>Medical Staff</td><td><b>Là</b> nhân viên điều phối, <b>tôi muốn</b> đưa bệnh nhân vào danh sách chờ với chuyên khoa, bác sĩ mong muốn (nếu có) và mức ưu tiên y tế, <b>để</b> hệ thống biết ai đang chờ và cần gấp đến đâu</td><td>Thay sổ chờ ngoài hệ thống; dữ liệu đầu vào bắt buộc cho việc chọn</td><td>Q7, Q8, Q20</td></tr>
+        <tr><td class="id">US-02</td><td>Medical Staff</td><td><b>Là</b> nhân viên điều phối, <b>tôi muốn</b> mỗi khi một slot trở nên khả dụng hệ thống tự chọn bệnh nhân phù hợp nhất và gửi đề xuất cho họ, <b>để</b> tôi không phải rà danh sách và gọi từng người</td><td>Lõi của chức năng: giảm thời gian điều phối, tăng tỷ lệ dùng slot, ca gấp được ưu tiên</td><td>Q10, Q11, Q13, Q14</td></tr>
+        <tr><td class="id">US-04</td><td>Medical Staff</td><td><b>Là</b> nhân viên điều phối, <b>tôi muốn</b> đề xuất không được phản hồi trong hạn tự hết hạn và chuyển sang người kế tiếp, <b>để</b> slot không bị treo khi bệnh nhân im lặng</td><td>Slot không bị bỏ phí; không cần người canh đồng hồ</td><td>Q12</td></tr>
+        <tr><td class="id">US-05</td><td>Medical Staff</td><td><b>Là</b> nhân viên điều phối, <b>tôi muốn</b> xem danh sách chờ cùng trạng thái các đề xuất và các slot đã hết ứng viên, <b>để</b> tôi nắm kết quả và biết khi nào cần xử lý tay</td><td>"Thông báo đầy đủ" phía staff; staff không mất kiểm soát</td><td>Q23</td></tr>
+        <tr><td class="id">US-06</td><td>Medical Staff</td><td><b>Là</b> nhân viên điều phối, <b>tôi muốn</b> đổi mức ưu tiên hoặc gỡ bệnh nhân khỏi danh sách chờ, <b>để</b> danh sách phản ánh đúng tình trạng thật</td><td>Tránh đề xuất cho người đã khám nơi khác</td><td>Q21</td></tr>
+        <tr><td class="id">US-07</td><td>Medical Staff</td><td><b>Là</b> quản lý điều phối, <b>tôi muốn</b> xem tỷ lệ lấp slot và thời gian lấp theo tuần, <b>để</b> đánh giá chức năng có đạt mục tiêu không</td><td>Đo Success Criteria</td><td><b>Q15 Open</b></td></tr>
+        <tr class="group"><td colspan="5">Patient</td></tr>
+        <tr><td class="id">US-03</td><td>Patient</td><td><b>Là</b> bệnh nhân trong danh sách chờ, <b>tôi muốn</b> thấy đề xuất slot dành cho mình kèm thời gian còn lại và chấp nhận hoặc từ chối nó, <b>để</b> có lịch khám sớm hơn nếu giờ đó hợp với tôi</td><td>Bệnh nhân bớt chờ; slot được lấp</td><td>Q11, Q17</td></tr>
+        <tr><td class="id">US-08</td><td>Patient</td><td><b>Là</b> bệnh nhân, <b>tôi muốn</b> xem các mục chờ của mình và tự rời danh sách khi không còn cần, <b>để</b> không nhận đề xuất mình không dùng</td><td>Slot nhanh tới người thật sự cần</td><td>Q16, Q21</td></tr>
+        <tr><td class="id">US-09</td><td>Patient</td><td><b>Là</b> bệnh nhân, <b>tôi muốn</b> biết khi đề xuất của tôi không còn hiệu lực và lý do, <b>để</b> không nhầm là mình đã có lịch</td><td>Tránh hiểu nhầm</td><td>Q18</td></tr>
+        <tr><td class="id">US-10</td><td>Patient</td><td><b>Là</b> bệnh nhân, <b>tôi muốn</b> tự đăng ký vào danh sách chờ, <b>để</b> không phải nhờ nhân viên</td><td>Tự phục vụ</td><td>Ngoài phạm vi theo Q8</td></tr>
+        <tr><td class="id">US-11</td><td>Patient</td><td><b>Là</b> bệnh nhân đã có lịch, <b>tôi muốn</b> được đề xuất dời sang slot sớm hơn, <b>để</b> khám sớm hơn</td><td>Phần "rescheduling" của Business Goal</td><td><b>Ngoài MVP</b> <span class="src">[H-D2]</span></td></tr>
+        <tr class="group"><td colspan="5">Doctor</td></tr>
+        <tr><td class="id">US-12</td><td>Doctor</td><td><b>Là</b> bác sĩ, <b>tôi muốn</b> được thông báo khi lịch của tôi có bệnh nhân mới từ danh sách chờ, <b>để</b> chuẩn bị khám</td><td>Đề WB-2 có luật thông báo bác sĩ</td><td>Bác sĩ không đăng nhập · Q22</td></tr>
+        <tr class="group"><td colspan="5">System Administrator</td></tr>
+        <tr><td class="id">US-13</td><td>System Administrator</td><td><b>Là</b> quản trị viên, <b>tôi muốn</b> đổi thời hạn phản hồi và số mức ưu tiên trên giao diện, <b>để</b> điều chỉnh chính sách không cần đội phát triển</td><td>Linh hoạt chính sách</td><td>Vai trò Admin không tồn tại</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Backlog không có story với actor "Hệ thống": khả năng tự động được gắn vào người hưởng lợi (staff ở US-02, US-04; bệnh nhân ở US-03). Doctor và Admin chỉ có một story vì trong MedBook họ không phải người dùng.</p>
+
+  <div class="checkpoint">
+    <h4>Human checkpoint · Bước 3</h4>
+    <p class="approved">Đã duyệt · Nguyễn Kim Quý · 25/11/2026</p>
+    <ul>
+      <li><span>Actor rõ ràng; nhu cầu không trộn với giải pháp kỹ thuật. <span class="ai-check">không nhắc bảng, endpoint, polling, cron.</span></span></li>
+      <li><span>Giá trị nghiệp vụ đã thể hiện; không chứa Business Rule chưa xác nhận.</span></li>
+      <li><span>Phát triển và kiểm thử độc lập; không trùng lặp. <span class="ai-check">tách US-03 (bệnh nhân phản hồi) và US-04 (không ai phản hồi).</span></span></li>
+      <li><span>Phù hợp phạm vi phiên bản hiện tại; phê duyệt backlog trước khi xây AC.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───── BƯỚC 4 ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 4</span><h3>Acceptance Criteria cho 3 User Story quan trọng nhất</h3></div>
+  <div class="question">
+    <span class="tag-q">Nhiệm vụ</span>
+    <p>Chọn 03 User Stories quan trọng nhất và xây AC dạng Given – When – Then: Happy Path, ≥ 1 Alternative, ≥ 1 Exception, bệnh nhân từ chối, không phản hồi trong thời gian quy định, khung giờ không còn khả dụng, dữ liệu không hợp lệ. Chỉ dùng Business Rule đã xác nhận; chỗ chưa rõ ghi Open Question.</p>
+  </div>
+  <p class="answer"><b>Chọn US-02, US-03, US-04</b> vì ba story này tạo thành luồng lõi: slot trống → đề xuất → phản hồi hoặc hết hạn → người kế tiếp. Ví dụ dùng dữ liệu mẫu thật: chuyên khoa Tim mạch có BS. Hùng và BS. Tuấn; bệnh nhân An, Linh, Huy, Nhi, Nam. "Slot S" là slot của BS. Hùng, bắt đầu sau ít nhất 1 ngày. Thông báo lỗi là đề xuất; bắt buộc là tiếng Việt và đúng mã HTTP theo quy ước hiện có.</p>
+
+  <p class="sub">User Story ID: US-02 — Tự chọn bệnh nhân phù hợp nhất và gửi đề xuất</p>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>AC ID</th><th>Loại</th><th>Given</th><th>When</th><th>Then</th><th>Luật</th></tr></thead>
+      <tbody>
+        <tr><td class="id">AC-02.1</td><td><span class="chip yes">Happy Path</span></td><td>Danh sách chờ Tim mạch có <b>Huy</b> (Cao, vào lúc 08:00) và <b>Nhi</b> (Khẩn, vào lúc 09:00); Linh có lịch ở slot S</td><td>Linh hủy lịch ở slot S</td><td>Có <b>đúng 1</b> đề xuất đang chờ, cho <b>Nhi</b>, hạn phản hồi = lúc tạo + 15 phút; Huy không có đề xuất; slot S <b>không</b> còn trong danh sách giờ trống của bệnh nhân</td><td>BR-01a, 02, 04, 06, 07, 11</td></tr>
+        <tr><td class="id">AC-02.2</td><td><span class="chip ai">Alternative</span></td><td>Huy và Nhi cùng mức <b>Cao</b>; Huy vào danh sách lúc 08:00, Nhi lúc 09:00</td><td>Slot S trở nên khả dụng</td><td>Đề xuất được gửi cho <b>Huy</b> (chờ lâu hơn)</td><td>BR-04</td></tr>
+        <tr><td class="id">AC-02.3</td><td><span class="chip ai">Alternative</span></td><td>Nhi (Khẩn) chỉ muốn <b>BS. Tuấn</b>; Huy (Thường) không chọn bác sĩ</td><td>Slot S (BS. Hùng) trở nên khả dụng</td><td>Đề xuất gửi cho <b>Huy</b>; Nhi không có đề xuất</td><td>BR-02</td></tr>
+        <tr><td class="id">AC-02.4</td><td><span class="chip ai">Alternative</span></td><td>Danh sách chờ có Nhi (Tim mạch)</td><td><b>(a)</b> Staff mở lại slot S đang bị chặn; <b>hoặc (b)</b> staff tạo slot mới của BS. Hùng</td><td>Trong mỗi trường hợp, Nhi nhận đúng 1 đề xuất cho slot đó, theo cùng luật như AC-02.1</td><td>BR-01b, 01c</td></tr>
+        <tr><td class="id">AC-02.5</td><td><span class="chip ai">Alternative</span></td><td>Danh sách chờ chỉ có bệnh nhân chờ <b>Da liễu</b></td><td>Slot S (Tim mạch) trở nên khả dụng</td><td>Không tạo đề xuất nào; slot S hiện trong danh sách giờ trống, đặt bình thường được</td><td>BR-02, 12</td></tr>
+        <tr><td class="id">AC-02.6</td><td><span class="chip no">Exception</span></td><td>Không có mục chờ nào</td><td>Slot S trở nên khả dụng</td><td>Không tạo đề xuất nào; slot S hiện trong danh sách giờ trống; hành vi hủy lịch giữ nguyên như hiện nay (200, lịch <code>cancelled</code>)</td><td>BR-12, HT-BR-09</td></tr>
+        <tr><td class="id">AC-02.7</td><td><span class="chip hotl">Conflict</span></td><td>Nhi (Khẩn) đã có lịch hẹn đang hoạt động ở <b>BS. Tuấn</b>, trùng giờ với slot S; Huy (Cao) không có lịch trùng</td><td>Slot S trở nên khả dụng</td><td>Nhi bị <b>bỏ qua</b>; đề xuất gửi cho <b>Huy</b></td><td>BR-03a</td></tr>
+        <tr><td class="id">AC-02.8</td><td><span class="chip hotl">Conflict</span></td><td>Nhi đang có một đề xuất chưa phản hồi cho slot T</td><td>Slot S trở nên khả dụng</td><td>Nhi bị bỏ qua, đề xuất S gửi cho ứng viên kế tiếp; Nhi chỉ giữ <b>1</b> đề xuất</td><td>BR-03b, 16</td></tr>
+        <tr><td class="id">AC-02.9</td><td><span class="chip hotl">Conflict</span></td><td>Danh sách chờ Tim mạch chỉ có Nhi; slot S (09:00) và slot T (10:00) cùng ngày</td><td>S và T cùng trở nên khả dụng</td><td>Nhi nhận đề xuất cho <b>S</b> (sớm hơn); T không có đề xuất và trở về đặt bình thường</td><td>BR-16, 12</td></tr>
+        <tr><td class="id">AC-02.10</td><td><span class="chip no">Exception</span></td><td>Danh sách chờ có Nhi; slot S bắt đầu sau <b>20 phút</b></td><td>Slot S trở nên khả dụng</td><td>Không tạo đề xuất; slot S đặt bình thường được</td><td>BR-13</td></tr>
+        <tr><td class="id">AC-02.11</td><td><span class="chip no">Exception</span></td><td>Slot S có ngày giờ ở quá khứ</td><td>Lịch ở slot S bị hủy</td><td>Không tạo đề xuất</td><td>BR-13</td></tr>
+        <tr><td class="id">AC-02.12</td><td><span class="chip hotl">Đồng thời</span></td><td>Danh sách chờ có Nhi, Huy</td><td>Hai sự kiện làm cùng slot S khả dụng được xử lý gần như cùng lúc</td><td>Slot S có <b>tối đa 1</b> đề xuất đang chờ</td><td>BR-06</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="sub">User Story ID: US-03 — Bệnh nhân phản hồi đề xuất</p>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>AC ID</th><th>Loại</th><th>Given</th><th>When</th><th>Then</th><th>Luật</th></tr></thead>
+      <tbody>
+        <tr><td class="id">AC-03.1</td><td><span class="chip yes">Happy Path</span></td><td>Nhi có đề xuất đang chờ cho slot S, còn 10 phút</td><td>Nhi chấp nhận</td><td>Lịch hẹn mới của Nhi ở slot S, trạng thái <b>chờ xác nhận</b>, hiện trong "Lịch của tôi" của Nhi và trong danh sách lịch của staff; đề xuất chuyển <b>đã chấp nhận</b>; mục chờ của Nhi chuyển <b>đã đáp ứng</b> và không còn được xét; slot S không còn trống</td><td>BR-08, 09</td></tr>
+        <tr><td class="id">AC-03.2</td><td><span class="chip ai">Alternative</span></td><td>Nhi có 1 đề xuất đang chờ và 2 đề xuất cũ đã kết thúc</td><td>Nhi mở mục đề xuất của mình</td><td>Thấy đề xuất đang chờ (bác sĩ, chuyên khoa, phòng, ngày giờ, <b>thời gian còn lại</b>) và các đề xuất cũ kèm trạng thái; mới nhất trước; <b>không</b> thấy mức ưu tiên hay vị trí hàng chờ</td><td>BR-14, 17, 20</td></tr>
+        <tr><td class="id">AC-03.3</td><td><span class="chip hotl">Từ chối</span></td><td>Nhi (Khẩn) có đề xuất đang chờ cho S; Huy (Cao) cũng chờ Tim mạch</td><td>Nhi từ chối</td><td>Đề xuất của Nhi chuyển <b>đã từ chối</b>; Nhi <b>vẫn ở</b> danh sách chờ; Huy nhận đề xuất cho S; Nhi <b>không</b> bao giờ nhận lại đề xuất cho S</td><td>BR-10, 03c</td></tr>
+        <tr><td class="id">AC-03.4</td><td><span class="chip hotl">Từ chối</span></td><td>Nhi là ứng viên duy nhất cho S</td><td>Nhi từ chối</td><td>Không tạo đề xuất mới; slot S trở về <b>đặt bình thường</b>; staff thấy slot S <b>hết ứng viên</b></td><td>BR-10, 12, 17</td></tr>
+        <tr><td class="id">AC-03.5</td><td><span class="chip no">Timeout</span></td><td>Đề xuất của Nhi hết hạn lúc 10:15</td><td>Nhi bấm chấp nhận lúc 10:16</td><td>Bị từ chối <b>409</b> ("Đề xuất đã hết hạn"); không tạo lịch hẹn; trạng thái đề xuất là <b>hết hạn</b></td><td>BR-07, 08</td></tr>
+        <tr><td class="id">AC-03.6</td><td><span class="chip no">Slot không còn</span></td><td>Nhi có đề xuất đang chờ cho S; staff <b>chặn</b> slot S</td><td>Nhi chấp nhận</td><td>Bị từ chối <b>409</b> ("Đề xuất không còn hiệu lực"); không tạo lịch hẹn; đề xuất hiện trạng thái <b>thu hồi</b>; không ai nhận đề xuất mới cho S</td><td>BR-15</td></tr>
+        <tr><td class="id">AC-03.7</td><td><span class="chip hotl">Conflict</span></td><td>Nhi có đề xuất cho S, rồi tự đặt một lịch khác <b>trùng giờ</b> với S</td><td>Nhi chấp nhận đề xuất S</td><td>Bị từ chối <b>409</b> ("Bạn đã có lịch trùng giờ"); không tạo lịch ở S; đề xuất coi như <b>từ chối</b>, người kế tiếp nhận đề xuất cho S</td><td>BR-08, BR-23</td></tr>
+        <tr><td class="id">AC-03.8</td><td><span class="chip hotl">Conflict</span></td><td>Nhi có 1 đề xuất đang chờ cho S</td><td>Hai yêu cầu chấp nhận của Nhi được gửi <b>cùng lúc</b></td><td>Đúng <b>1</b> thành công, yêu cầu kia nhận 409; slot S có đúng 1 lịch hẹn đang hoạt động</td><td>BR-08, HT-BR-07</td></tr>
+        <tr><td class="id">AC-03.9</td><td><span class="chip no">Exception</span></td><td>Đề xuất D thuộc Nhi</td><td><b>An</b> gửi yêu cầu chấp nhận (hoặc từ chối) D</td><td>Bị từ chối <b>403</b> ("Không đủ quyền"); D không đổi</td><td>BR-14</td></tr>
+        <tr><td class="id">AC-03.10</td><td><span class="chip no">Dữ liệu sai</span></td><td>—</td><td>Bệnh nhân phản hồi một đề xuất <b>không tồn tại</b> (hoặc mã không phải số)</td><td><b>404</b> ("Không tìm thấy đề xuất"); không có gì thay đổi</td><td>—</td></tr>
+        <tr><td class="id">AC-03.11</td><td><span class="chip no">Exception</span></td><td>Đề xuất của Nhi đã <b>chấp nhận</b> (hoặc đã từ chối)</td><td>Nhi gửi phản hồi lần nữa</td><td><b>409</b> ("Đề xuất đã được phản hồi"); không tạo thêm lịch</td><td>BR-08</td></tr>
+        <tr><td class="id">AC-03.12</td><td><span class="chip no">Exception</span></td><td>Người gọi là <b>staff</b></td><td>Gọi chấp nhận đề xuất</td><td><b>403</b> ("Không đủ quyền")</td><td>HT-BR-03</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="sub">User Story ID: US-04 — Hết hạn, chuyển sang bệnh nhân kế tiếp</p>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>AC ID</th><th>Loại</th><th>Given</th><th>When</th><th>Then</th><th>Luật</th></tr></thead>
+      <tbody>
+        <tr><td class="id">AC-04.1</td><td><span class="chip yes">Happy Path</span></td><td>Nhi (Khẩn) có đề xuất cho S tạo lúc 10:00; Huy (Cao) chờ Tim mạch</td><td>Đến 10:15 Nhi chưa phản hồi</td><td>Đề xuất của Nhi chuyển <b>hết hạn</b>; Huy nhận đề xuất cho S với hạn mới 15 phút; Nhi <b>vẫn ở</b> danh sách chờ và thấy đề xuất ở trạng thái "Đã hết hạn"; Huy nhận đề xuất <b>chậm nhất 60 giây</b> sau hạn</td><td>BR-07, 10, 25</td></tr>
+        <tr><td class="id">AC-04.2</td><td><span class="chip ai">Alternative</span></td><td>Nhi là ứng viên duy nhất</td><td>Đề xuất của Nhi hết hạn</td><td>Không tạo đề xuất mới; slot S trở về đặt bình thường; staff thấy S <b>hết ứng viên</b></td><td>BR-12, 17</td></tr>
+        <tr><td class="id">AC-04.3</td><td><span class="chip ai">Alternative</span></td><td>Nhi, Huy, Nam lần lượt là ứng viên 1, 2, 3</td><td>Nhi hết hạn, Huy từ chối</td><td>Nam nhận đề xuất; mỗi thời điểm S chỉ có 1 đề xuất đang chờ</td><td>BR-06, 10</td></tr>
+        <tr><td class="id">AC-04.4</td><td><span class="chip no">Exception</span></td><td>Đề xuất của Nhi hết hạn; lúc đó slot S bắt đầu sau <b>dưới 30 phút</b></td><td>Hệ thống xử lý hết hạn</td><td>Không tạo đề xuất cho Huy; slot S trở về đặt bình thường</td><td>BR-13</td></tr>
+        <tr><td class="id">AC-04.5</td><td><span class="chip hotl">Conflict</span></td><td>Đề xuất của Nhi đến hạn</td><td>Yêu cầu chấp nhận của Nhi và việc xử lý hết hạn diễn ra <b>cùng lúc</b></td><td>Chỉ <b>một</b> kết quả xảy ra: hoặc Nhi có lịch và không có đề xuất mới, hoặc đề xuất hết hạn, chấp nhận bị 409 và Huy nhận đề xuất. <b>Không bao giờ</b> cả hai</td><td>BR-07, 08</td></tr>
+        <tr><td class="id">AC-04.6</td><td><span class="chip no">Exception</span></td><td>Nhi có đề xuất đang chờ; ứng dụng <b>khởi động lại</b> trước hạn</td><td>Hạn đến sau khi ứng dụng chạy lại</td><td>Đề xuất vẫn được xử lý hết hạn và chuyển người kế tiếp như AC-04.1: không mất, không xử lý hai lần</td><td>BR-07</td></tr>
+        <tr><td class="id">AC-04.7</td><td><span class="chip ai">Alternative</span></td><td>Thời hạn phản hồi được cấu hình <b>5 phút</b></td><td>Một đề xuất mới được tạo</td><td>Hạn phản hồi = lúc tạo + 5 phút; đề xuất đã tạo trước đó giữ hạn cũ</td><td>BR-07</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="sub">Đối chiếu với yêu cầu bao phủ của WB-2</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Yêu cầu</th><th>AC đáp ứng</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Happy Path</td><td>AC-02.1, 03.1, 04.1</td></tr>
+        <tr><td class="k">≥ 1 Alternative Flow</td><td>AC-02.2–02.5, 03.2, 04.2, 04.3, 04.7</td></tr>
+        <tr><td class="k">≥ 1 Exception</td><td>AC-02.6, 02.10, 02.11, 03.9–03.12, 04.4, 04.6</td></tr>
+        <tr><td class="k">Bệnh nhân từ chối</td><td>AC-03.3, 03.4</td></tr>
+        <tr><td class="k">Không phản hồi trong thời gian quy định</td><td>AC-03.5, 04.1, 04.5</td></tr>
+        <tr><td class="k">Khung giờ không còn khả dụng</td><td>AC-03.6, 04.4</td></tr>
+        <tr><td class="k">Dữ liệu không hợp lệ</td><td>AC-03.10 (và AC-01.3, 01.4 ở Phụ lục A)</td></tr>
+        <tr><td class="k">Conflict / đồng thời</td><td>AC-02.7–02.9, 02.12, 03.7, 03.8, 04.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="checkpoint">
+    <h4>Human checkpoint · Bước 4</h4>
+    <p class="approved">Đã duyệt · Nguyễn Kim Quý · 25/11/2026</p>
+    <ul>
+      <li><span>Mỗi AC kiểm thử và quan sát được. <span class="ai-check">mỗi "Then" là trạng thái hoặc mã phản hồi kiểm được; không có "nhanh", "thân thiện".</span></span></li>
+      <li><span>Loại tiêu chí mơ hồ / không đo được. <span class="ai-check">Độ trễ hết hạn ban đầu chưa có số (R-06); đã chốt ≤ 60 giây và đưa vào AC-04.1.</span></span></li>
+      <li><span>Nhất quán với US, Business Rules, Business Goal; đánh dấu AC phụ thuộc Open Question.</span></li>
+      <li><span>Phê duyệt AC trước khi chuyển sang Architecture Design.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───── BƯỚC 5 ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 5</span><h3>Requirement Review &amp; Gap Analysis</h3></div>
+  <div class="question">
+    <span class="tag-q">Nhiệm vụ</span>
+    <p>Review toàn bộ Requirement Package: Missing, Ambiguous, Conflicting, trùng lặp, Assumption / Open Question, Edge Case, không phù hợp API hiện có, thiếu NFR, rủi ro Privacy / Security / Fairness, nội dung cần stakeholder quyết. Không tự sửa Business Rule hay Requirement.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>ID</th><th>Loại</th><th>Mô tả</th><th>Mức</th><th>Đề xuất xử lý</th><th>Human quyết định</th></tr></thead>
+      <tbody>
+        <tr><td class="id">R-01</td><td>Conflict</td><td>Đề nêu actor Admin và Doctor, nhưng hệ thống chỉ có patient/staff; US-12, US-13 không hiện thực được</td><td><span class="chip hotl">Medium</span></td><td>Giữ Won't; thêm vai trò là một thay đổi riêng</td><td><span class="decision">Won't cho US-12, US-13 (Bước 6)</span></td></tr>
+        <tr><td class="id">R-02</td><td>Conflict</td><td>Đề nói đã có "Đổi lịch", "Thông báo"; thực tế không có. Ước lượng theo "tái sử dụng" sẽ sai</td><td><span class="chip no">High</span></td><td>Coi thông báo là thành phần mới hoàn toàn</td><td>—</td></tr>
+        <tr><td class="id">R-03</td><td>Conflict</td><td>Luật chống trùng giờ chỉ áp cho danh sách chờ; đặt lịch thường vẫn cho trùng (HT-GAP-03). Hai luồng xử lý một luật khác nhau</td><td><span class="chip no">High</span></td><td>(a) giữ phạm vi hẹp; hoặc (b) áp cho cả đặt thường, nhưng như vậy đổi hành vi endpoint cũ, trái Nguyên tắc I</td><td><span class="decision">(a) Giữ phạm vi hẹp</span></td></tr>
+        <tr><td class="id">R-04</td><td>Assumption</td><td>16 câu Proposed chưa được duyệt; quan trọng nhất Q7, Q11, Q17</td><td><span class="chip no">High</span></td><td>Xác nhận với Medical Staff và Ban quản lý trước khi chốt spec</td><td><span class="decision">Chấp nhận toàn bộ</span></td></tr>
+        <tr><td class="id">R-05</td><td>Missing</td><td>Staff thêm bệnh nhân vào danh sách khi đang có slot phù hợp trống: có đề xuất ngay không? (BR-01 không phủ)</td><td><span class="chip hotl">Medium</span></td><td>Hỏi Medical Staff</td><td><span class="decision">Không tạo đề xuất ngay</span></td></tr>
+        <tr><td class="id">R-06</td><td>Missing (NFR)</td><td>Chỉ thông báo trong ứng dụng + hạn 15 phút: bệnh nhân không mở app sẽ bỏ lỡ; chưa có độ trễ tối đa của xử lý hết hạn</td><td><span class="chip no">High</span></td><td>Đặt độ trễ tối đa (ví dụ ≤ 1 phút); theo dõi tỷ lệ hết hạn; xem lại kênh thông báo ở bản sau</td><td><span class="decision">≤ 60 giây + theo dõi tỷ lệ hết hạn</span></td></tr>
+        <tr><td class="id">R-07</td><td>Ambiguous</td><td>Chấp nhận thất bại vì trùng giờ (AC-03.7): coi là từ chối hay giữ đến hết hạn?</td><td><span class="chip line">Low</span></td><td>Đề xuất coi như từ chối</td><td><span class="decision">Coi như từ chối</span></td></tr>
+        <tr><td class="id">R-08</td><td>Missing (NFR)</td><td>Độ tin cậy chưa thành yêu cầu: không mất đề xuất khi khởi động lại; không hết hạn hai lần; không có 2 đề xuất đang chờ trên 1 slot</td><td><span class="chip no">High</span></td><td>Đưa vào yêu cầu phi chức năng</td><td>—</td></tr>
+        <tr><td class="id">R-09</td><td>Conflict (hệ thống)</td><td>Giữ chỗ (BR-11) không khớp mô hình: slot chỉ có available/booked. Slot đang giữ trông như slot bị chặn; staff có thể "Mở lại" nhầm</td><td><span class="chip hotl">Medium</span></td><td>Để thiết kế quyết cách biểu diễn mà không phá hợp đồng API</td><td>—</td></tr>
+        <tr><td class="id">R-10</td><td>Missing</td><td>Sự kiện "mở lại slot" đi qua đoạn kiểm-rồi-ghi không transaction (HT-GAP-10)</td><td><span class="chip no">High</span></td><td>Đường này phải có transaction + khóa dòng khi gắn kích hoạt</td><td>—</td></tr>
+        <tr><td class="id">R-11</td><td>Missing</td><td>Múi giờ: server UTC, slot không kèm múi giờ; luật 15/30 phút lệch 7 tiếng</td><td><span class="chip no">High</span></td><td>Chốt Q19</td><td><span class="decision">Giờ Việt Nam</span></td></tr>
+        <tr><td class="id">R-12</td><td>Conflict (API)</td><td>Hiện tại hủy lịch thì slot hiện lại ngay. Có người chờ thì slot bị giữ, không hiện lại: hệ quả endpoint cũ thay đổi dù request/response giữ nguyên</td><td><span class="chip no">High</span></td><td>Ghi là thay đổi có chủ ý, chỉ khi có ứng viên; 14 test cũ vẫn xanh</td><td><span class="decision">Chấp nhận, thay đổi có chủ ý</span></td></tr>
+        <tr><td class="id">R-13</td><td>Security</td><td>Xác thực demo giả mạo được (HT-GAP-12); quyền sở hữu đề xuất phải kiểm ở service</td><td><span class="chip hotl">Medium</span></td><td>Giữ BR-14 + test 403</td><td>—</td></tr>
+        <tr><td class="id">R-14</td><td>Privacy</td><td>Mức ưu tiên là thông tin sức khỏe; mọi staff đều thấy; lỗi 500 hiện lộ nguyên văn lỗi DB (HT-GAP-06)</td><td><span class="chip hotl">Medium</span></td><td>BR-20; lỗi tiếng Việt không lộ SQL; không ghi mức ưu tiên ra log</td><td><span class="decision">Chấp nhận biện pháp đề xuất</span></td></tr>
+        <tr><td class="id">R-15</td><td>Fairness</td><td>Mức ưu tiên do staff gán không có tiêu chí; không có dấu vết thay đổi; người ít dùng điện thoại dễ để hết hạn</td><td><span class="chip no">High</span></td><td>Bệnh viện ban hành tiêu chí 3 mức; lưu người gán / đổi; staff hỗ trợ tay ca khẩn</td><td><span class="decision">Chấp nhận biện pháp đề xuất</span></td></tr>
+        <tr><td class="id">R-16</td><td>Ambiguous</td><td>Đổi mức ưu tiên có reset thời gian chờ không?</td><td><span class="chip line">Low</span></td><td>Đề xuất: không reset</td><td><span class="decision">Không reset</span></td></tr>
+        <tr><td class="id">R-17</td><td>Missing</td><td>Mục chờ không có hạn, có thể nằm mãi</td><td><span class="chip line">Low</span></td><td>Ghi nhận cho bản sau</td><td>—</td></tr>
+        <tr><td class="id">R-18</td><td>Missing</td><td>Chưa có ngưỡng Success Criteria (Q15)</td><td><span class="chip hotl">Medium</span></td><td>Ban quản lý chốt ngưỡng</td><td><span class="decision">Để Open, chờ ban quản lý</span></td></tr>
+        <tr><td class="id">R-19</td><td>Overlap</td><td>US-05 và US-09 đều là "thông báo"; khác actor, dùng chung trạng thái đề xuất</td><td><span class="chip line">Low</span></td><td>Giữ tách</td><td>—</td></tr>
+        <tr><td class="id">R-20</td><td>Missing (Performance)</td><td>Chưa có chỉ mục phục vụ truy vấn chọn ứng viên (HT-GAP-15)</td><td><span class="chip line">Low</span></td><td>Thêm chỉ mục cho bảng mới</td><td>—</td></tr>
+        <tr><td class="id">R-21</td><td>Missing (vận hành)</td><td>Seed ghi đè dữ liệu khi khởi động; test xóa sạch bảng (HT-GAP-01, 14)</td><td><span class="chip hotl">Medium</span></td><td>Bảng mới vào danh sách reset của test; seed không ghi đè dữ liệu người dùng</td><td>—</td></tr>
+        <tr><td class="id">R-22</td><td>Edge case</td><td>Bệnh nhân hủy chính lịch vừa nhận từ đề xuất: chuỗi đề xuất chạy lại; họ không còn mục chờ nên không nhận lại</td><td><span class="chip line">Low</span></td><td>Đã nhất quán; thêm AC ở spec</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">"—" = không cần Human quyết định. Tổng: 22 vấn đề, 9 High (R-02, 03, 04, 06, 08, 10, 11, 12, 15). 12 vấn đề cần Human đều đã được quyết; R-18 (ngưỡng thành công) giữ Open chờ ban quản lý.</p>
+
+  <div class="checkpoint">
+    <h4>Human checkpoint · Bước 5</h4>
+    <p class="approved">Đã duyệt · Nguyễn Kim Quý · 25/11/2026</p>
+    <ul>
+      <li><span>Không còn yêu cầu mơ hồ hoặc mâu thuẫn. <span class="ai-check">2 Ambiguous (R-07, R-16) và các Conflict cần quyết đều đã có quyết định ở cột Human.</span></span></li>
+      <li><span>Assumptions / Open Questions đã xử lý hoặc ghi nhận rõ.</span></li>
+      <li><span>User Stories và AC nhất quán; NFR quan trọng đã xem xét. <span class="ai-check">Performance R-20, Security R-13, Privacy R-14, Reliability R-08, độ trễ R-06.</span></span></li>
+      <li><span>Rủi ro Security, Privacy, Fairness đã đánh giá.</span></li>
+      <li><span>Phù hợp hệ thống và API hiện có; Requirement Package sẵn sàng cho thiết kế kiến trúc. <span class="ai-check">R-09, R-10, R-12 cần được giải quyết ở thiết kế.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───── BƯỚC 6 ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 6</span><h3>Prioritization (MoSCoW)</h3></div>
+  <div class="question">
+    <span class="tag-q">Nhiệm vụ</span>
+    <p>AI đề xuất mức ưu tiên theo MoSCoW dựa trên Business Value, mức cần thiết với luồng chính, phụ thuộc, rủi ro nếu không làm, khả năng tận dụng API hiện có và độ phức tạp. Human xem xét và quyết định cuối cùng.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>User Story</th><th>AI đề xuất</th><th>Human quyết định</th><th>Lý do (AI)</th></tr></thead>
+      <tbody>
+        <tr><td class="k">US-02 Chọn &amp; gửi đề xuất</td><td><span class="chip yes">Must</span></td><td><span class="chip yes">Must</span></td><td>Lõi của Business Goal; độ phức tạp cao</td></tr>
+        <tr><td class="k">US-03 Bệnh nhân phản hồi</td><td><span class="chip yes">Must</span></td><td><span class="chip yes">Must</span></td><td>Không có phản hồi thì không lấp được slot; dùng lại luồng tạo lịch và unique index</td></tr>
+        <tr><td class="k">US-04 Hết hạn → người kế</td><td><span class="chip yes">Must</span></td><td><span class="chip yes">Must</span></td><td>Đề bài yêu cầu rõ; thiếu thì slot treo vô hạn</td></tr>
+        <tr><td class="k">US-01 Thêm vào danh sách chờ</td><td><span class="chip yes">Must</span></td><td><span class="chip yes">Must</span></td><td>Tiền đề dữ liệu của US-02; độ phức tạp thấp</td></tr>
+        <tr><td class="k">US-05 Staff xem kết quả</td><td><span class="chip hitl">Should</span></td><td><span class="chip yes">Must</span> <span class="decision">khác AI</span></td><td>Luồng lõi vẫn chạy; staff tạm xem lịch mới qua màn hình lịch hẹn. Đề bài nhấn mạnh "thông báo cho tất cả các bên" nên có thể là Must</td></tr>
+        <tr><td class="k">US-06 Đổi ưu tiên / gỡ</td><td><span class="chip hitl">Should</span></td><td><span class="chip hitl">Should</span></td><td>Cần cho vận hành, không chặn luồng lõi</td></tr>
+        <tr><td class="k">US-08 Bệnh nhân xem / rời</td><td><span class="chip hitl">Should</span></td><td><span class="chip hitl">Should</span></td><td>Giảm đề xuất thừa; phụ thuộc Q16</td></tr>
+        <tr><td class="k">US-09 Đề xuất hết hiệu lực</td><td><span class="chip hotl">Could</span></td><td><span class="chip hotl">Could</span></td><td>Phần lớn đã phủ bởi AC-03.2</td></tr>
+        <tr><td class="k">US-07 Chỉ số theo tuần</td><td><span class="chip hotl">Could</span></td><td><span class="chip hotl">Could</span></td><td>Chưa có ngưỡng (Q15); đo tay được ở MVP</td></tr>
+        <tr><td class="k">US-10 Tự đăng ký</td><td><span class="chip no">Won't</span></td><td><span class="chip no">Won't</span></td><td>Cần quy trình đánh giá ưu tiên y tế</td></tr>
+        <tr><td class="k">US-11 Dời lịch đang có</td><td><span class="chip no">Won't</span></td><td><span class="chip no">Won't</span> <span class="src">[H-D2]</span></td><td>Đã loại khỏi MVP ngày 25/11 (Q4)</td></tr>
+        <tr><td class="k">US-12 Thông báo bác sĩ</td><td><span class="chip no">Won't</span></td><td><span class="chip no">Won't</span></td><td>Bác sĩ không đăng nhập (R-01)</td></tr>
+        <tr><td class="k">US-13 Admin cấu hình</td><td><span class="chip no">Won't</span></td><td><span class="chip no">Won't</span></td><td>Không có vai trò Admin; thời hạn đã cấu hình được ở mức triển khai</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub">Phụ thuộc giữa các story</p>
+  <div class="flow">
+    <span class="tag">US-01</span><span class="arrow">→</span><span class="tag">US-02</span><span class="arrow">→</span><span class="tag">US-03 · US-04</span><span class="arrow">→</span><span class="tag">US-05</span><span class="arrow">→</span><span class="tag">US-07</span>
+    <span class="note">· US-06, US-08 phụ thuộc US-01 · US-09 phụ thuộc US-03</span>
+  </div>
+  <p class="answer"><b>AI đề xuất Must:</b> US-01 → US-04, đủ một chu trình: có người chờ → slot trống → đề xuất → nhận / từ chối / hết hạn → người kế tiếp. <b>Tôi chốt Must cho MVP: US-01 → US-05</b>, nâng US-05 lên Must; các mức còn lại giữ như AI đề xuất.</p>
+
+  <div class="qa">
+    <div class="question"><span class="tag-q">Câu hỏi thảo luận</span><p>AI và Human có chọn mức ưu tiên khác nhau không? Nguyên nhân? Quyết định nào phụ thuộc giá trị nghiệp vụ mà AI khó tự xác định? Có story AI đánh giá cao nhưng chưa nên làm không?</p></div>
+    <p class="answer"><b>Có, ở US-05.</b> AI xếp Should vì luồng lõi vẫn chạy khi thiếu nó (đánh giá theo phụ thuộc kỹ thuật). Tôi xếp <b>Must</b> vì đề bài cam kết "thông báo đầy đủ cho tất cả các bên", và staff cần thấy kết quả đề xuất cùng các slot hết ứng viên để kịp hỗ trợ ca khẩn bằng tay.</p>
+    <p class="answer"><b>Giá trị nghiệp vụ AI khó tự xác định:</b> mức chấp nhận rủi ro bệnh nhân bỏ lỡ đề xuất (R-06), và mức cần thiết của việc staff can thiệp tay. Cả hai phụ thuộc cam kết với bệnh viện, không suy ra được từ code hay từ phụ thuộc giữa các story.</p>
+    <p class="answer"><b>Story AI đánh giá cao nhưng chưa nên làm:</b> không có. Tôi đồng ý với 4 story Must của AI và các mức Won't (US-10, US-12, US-13).</p>
+  </div>
+</section>
+
+<!-- ───── DELIVERABLE ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Deliverable</span><h3>Tổng hợp theo yêu cầu deliverable của Activity 1</h3></div>
+  <div class="grid2">
+    <div class="box">
+      <h4>1. Business Problem</h4>
+      <ul>
+        <li><b>Goal:</b> tự động xác định bệnh nhân phù hợp, giảm thời gian điều phối, tăng tỷ lệ sử dụng lịch.</li>
+        <li><b>2 pain points chính:</b> staff điều phối thủ công tốn thời gian, dễ sai; slot trống bị bỏ phí trong khi bệnh nhân vẫn chờ.</li>
+        <li><b>Stakeholder chính:</b> Patient, Medical Staff, Ban quản lý bệnh viện.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>2. Requirement Clarification</h4>
+      <ol>
+        <li><b>Q3</b> tuần tự hay song song: quyết định công bằng và tranh chấp. Đã chốt: tuần tự.</li>
+        <li><b>Q7</b> thang ưu tiên y tế, ai gán: hệ thống không có dữ liệu y tế. Chốt: 3 mức Khẩn &gt; Cao &gt; Thường, staff gán.</li>
+        <li><b>Q11</b> có giữ chỗ slot trong 15 phút không: trải nghiệm và xung đột với đặt thường. Chốt: có giữ chỗ.</li>
+      </ol>
+      <p class="note">Câu hỏi mở còn lại: <b>Q15</b>, ngưỡng thành công (tỷ lệ lấp slot, thời gian lấp, số cuộc gọi thủ công), chờ ban quản lý. Các phương án AI đề xuất đã được tôi chấp nhận; bệnh viện cần xác nhận lại trước go-live.</p>
+    </div>
+    <div class="box">
+      <h4>3. Requirement Package</h4>
+      <ul>
+        <li><b>3 story ưu tiên nhất:</b> US-02 chọn &amp; gửi đề xuất · US-03 bệnh nhân phản hồi · US-04 hết hạn → người kế.</li>
+        <li><b>AC minh họa:</b> US-02 (AC-02.1 đến AC-02.12), gồm Happy, Alternative, Exception, Conflict, đồng thời.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>4. Requirement Review: 3 gap quan trọng nhất</h4>
+      <ol>
+        <li><b>R-06</b> chỉ thông báo trong app + hạn 15 phút → bệnh nhân bỏ lỡ. <span class="decision">Xử lý: người kế tiếp nhận đề xuất ≤ 60 giây sau hạn; theo dõi tỷ lệ hết hạn; xem lại kênh thông báo ở bản sau.</span></li>
+        <li><b>R-12</b> hủy lịch không còn làm slot hiện lại ngay khi có người chờ. <span class="decision">Xử lý: chấp nhận như thay đổi có chủ ý; request/response giữ nguyên, 14 test cũ vẫn xanh.</span></li>
+        <li><b>R-03</b> luật chống trùng giờ chỉ có ở luồng danh sách chờ. <span class="decision">Xử lý: giữ phạm vi hẹp, không sửa endpoint đặt lịch cũ; kiểm lại trùng giờ lúc chấp nhận.</span></li>
+      </ol>
+    </div>
+    <div class="box">
+      <h4>5. Prioritized Backlog</h4>
+      <ul>
+        <li><b>Must cho MVP:</b> US-01 thêm vào danh sách chờ · US-02 chọn &amp; gửi đề xuất · US-03 bệnh nhân phản hồi · US-04 hết hạn → người kế · US-05 staff xem kết quả.</li>
+        <li><b>Quyết định khác AI:</b> US-05 từ Should lên <b>Must</b>. AI xếp theo phụ thuộc kỹ thuật; tôi xếp theo cam kết "thông báo đầy đủ cho tất cả các bên", vì staff cần thấy kết quả để hỗ trợ ca khẩn bằng tay.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>Câu hỏi thảo luận</h4>
+      <ul>
+        <li><b>AI hỗ trợ tốt nhất ở bước nào?</b> <b>Bước 5, Requirement Review.</b> AI đối chiếu chéo toàn bộ package với mã nguồn thật và tìm ra những mâu thuẫn người dễ bỏ sót: hủy lịch đổi hệ quả của endpoint cũ (R-12), đường mở lại slot thiếu transaction (R-10), múi giờ làm lệch luật 15/30 phút (R-11).</li>
+        <li><b>Bước nào Human phải quyết định?</b> <b>Bước 2</b>: trả lời câu hỏi làm rõ (X phút, cách gửi, phạm vi, thang ưu tiên), vì đó là ý định nghiệp vụ AI không biết. <b>Bước 6</b>: chốt MoSCoW, vì đó là giá trị nghiệp vụ và cam kết với bệnh viện (US-05 lên Must).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ ACTIVITY 2 ═════════════════════════ -->
+<div class="activity">
+  <p class="eyebrow">Activity 2</p>
+  <h2>AI-Driven Architecture and System Design: mở rộng kiến trúc MedBook cho Waiting List</h2>
+  <p class="lead">AI đóng vai Software Architect hỗ trợ: phân tích tác động, khám phá phương án, đánh giá, chi tiết hóa và review. Human chọn kiến trúc, chấp nhận rủi ro và duyệt từng bước. Đầu vào là Requirement Package của Activity 1; đầu ra là Design Context cho WB-3. Nội dung đầy đủ nằm trong 6 file markdown ở <code>medbook/bai-nop/day2/activity-2/</code> (Phụ lục B).</p>
+</div>
+
+<!-- ───── A2 · BƯỚC 1 ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 1</span><h3>Impact Analysis</h3></div>
+  <div class="question">
+    <span class="tag-q">Nhiệm vụ</span>
+    <p>Chọn lọc Task-specific Context từ Requirement Context và Current System Context, rồi xác định thành phần Reuse / Extend / New, API và dữ liệu bị ảnh hưởng, luồng và điểm tích hợp, phụ thuộc, ràng buộc, rủi ro; mỗi tác động truy về US / AC / BR. Không đề xuất kiến trúc, không tạo Requirement hay Business Rule mới.</p>
+  </div>
+  <p class="answer"><b>Task-specific Context:</b> giữ đủ AC của 5 story Must; story Should / Could chỉ giữ ở mức luật và dữ liệu; loại story Won't, Q15 và phần mô tả hiện trạng sai của đề ("đã có đổi lịch, thông báo, Admin"). Hiện trạng đối chiếu lại với mã nguồn ngày 26/11. Ràng buộc chính: giữ nguyên 16 endpoint và 14 test; không thêm dependency; Route → Service → Repository, service không gọi service; mọi thay đổi <code>slots.status</code> nằm trong giao dịch có khóa dòng; lỗi tiếng Việt, không lộ SQL; so giờ theo giờ Việt Nam trong khi DB và app chạy UTC.</p>
+
+  <p class="sub">Impact Analysis Matrix</p>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>ID</th><th>Requirement</th><th>Module / Component Impact</th><th>Loại thay đổi</th><th>API / Data liên quan</th><th>Mức độ</th></tr></thead>
+      <tbody>
+        <tr><td class="id">IA-01</td><td>US-01 · AC-01.1–01.7 · BR-05, 18, 24</td><td>Quản lý mục chờ</td><td>New</td><td>Dữ liệu mục chờ; API staff thêm / xem</td><td><span class="chip no">High</span></td></tr>
+        <tr><td class="id">IA-02</td><td>US-01 · AC-01.1, 01.4</td><td>Tra cứu bệnh nhân cho staff</td><td>New</td><td>Chưa có API liệt kê bệnh nhân; chỉ có <code>/api/demo-users</code> công khai</td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-03</td><td>US-01 · BR-02, 18</td><td><code>doctorRepository</code></td><td>Reuse</td><td><code>/api/specializations</code>, <code>/api/doctors</code></td><td><span class="chip line">Low</span></td></tr>
+        <tr><td class="id">IA-04</td><td>US-02 · BR-01a · R-12</td><td><code>appointmentService.cancelAppointment</code></td><td>Extend</td><td>HT-API-16 giữ request / response; hệ quả đổi (slot có thể bị giữ)</td><td><span class="chip no">High</span></td></tr>
+        <tr><td class="id">IA-05</td><td>BR-01b · AC-02.4a · R-10</td><td><code>slotService.updateSlot</code> (mở lại)</td><td>Extend + Modify</td><td>HT-API-11; kiểm-rồi-ghi không có giao dịch (HT-GAP-10)</td><td><span class="chip no">High</span></td></tr>
+        <tr><td class="id">IA-06</td><td>BR-01c · AC-02.4b</td><td><code>slotService.createSlot</code></td><td>Extend</td><td>HT-API-10; test <code>:116</code> đòi slot mới <code>available</code></td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-07</td><td>US-02 · BR-02, 03, 04, 13, 16, 21</td><td>Chọn ứng viên</td><td>New</td><td>Đọc mục chờ, slot, lịch hẹn, lịch sử đề xuất</td><td><span class="chip no">High</span></td></tr>
+        <tr><td class="id">IA-08</td><td>BR-03a, 08, 23 · R-03</td><td>Kiểm trùng giờ (chỉ luồng danh sách chờ)</td><td>New + Extend</td><td>Truy vấn mới trên <code>appointments</code> ⨝ <code>slots</code></td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-09</td><td>US-02–04 · BR-06, 07, 10, 15, 23</td><td>Vòng đời đề xuất</td><td>New</td><td>Dữ liệu đề xuất, 5 trạng thái</td><td><span class="chip no">High</span></td></tr>
+        <tr><td class="id">IA-10</td><td>BR-11, 12 · R-09</td><td>Biểu diễn "giữ chỗ" trên slot</td><td>Extend hoặc Modify (Bước 2 quyết)</td><td>CHECK chỉ <code>available</code> / <code>booked</code></td><td><span class="chip no">High</span></td></tr>
+        <tr><td class="id">IA-11</td><td>BR-11 · AC-02.1</td><td>Truy vấn slot trống</td><td>Reuse hoặc Extend</td><td>Lọc <code>status = 'available'</code></td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-12</td><td>BR-11 · HT-BR-05</td><td><code>bookAppointment</code></td><td>Reuse hoặc Extend</td><td>409 "Khung giờ đã được đặt"</td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-13</td><td>US-03 · BR-08, 09 · AC-03.1, 03.8</td><td>Chấp nhận → tạo lịch hẹn</td><td>Reuse + New</td><td><code>appointmentRepository.create</code>, unique index</td><td><span class="chip no">High</span></td></tr>
+        <tr><td class="id">IA-14</td><td>BR-09 · HT-BR-10</td><td>Xác nhận, danh sách lịch hẹn</td><td>Reuse</td><td>Không đổi</td><td><span class="chip line">Low</span></td></tr>
+        <tr><td class="id">IA-15</td><td>US-04 · BR-07, 10, 25 · AC-04.1, 04.6</td><td>Xử lý hết hạn theo thời gian</td><td>New</td><td>Không có tác vụ nền; không được thêm thư viện</td><td><span class="chip no">High</span></td></tr>
+        <tr><td class="id">IA-16</td><td>BR-07 · AC-04.7</td><td>Cấu hình thời hạn X</td><td>New</td><td>Biến môi trường</td><td><span class="chip line">Low</span></td></tr>
+        <tr><td class="id">IA-17</td><td>BR-15 · AC-03.6</td><td><code>updateSlot</code> (chặn / đổi giờ) → thu hồi</td><td>Extend</td><td>HT-API-11</td><td><span class="chip no">High</span></td></tr>
+        <tr><td class="id">IA-18</td><td>US-06, 08 · BR-15, 19, 24</td><td>Rời / gỡ / đổi ưu tiên</td><td>New</td><td>API mới</td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-19</td><td>US-03 · AC-03.2 · BR-14, 17, 20</td><td>Bệnh nhân xem đề xuất</td><td>New</td><td>API mới; không trả mức ưu tiên</td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-20</td><td>US-05 · AC-05.1–05.3</td><td>Staff theo dõi</td><td>New</td><td>API mới; dấu "hết ứng viên"</td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-21</td><td>R-09 · AC-05.2</td><td><code>staff.js</code> (nút "Mở lại")</td><td>Extend</td><td><code>staff.js:101–103</code> hiện "Mở lại" cho mọi slot không trống</td><td><span class="chip no">High</span></td></tr>
+        <tr><td class="id">IA-22</td><td>US-03, 05, 08</td><td>Frontend: điều hướng, nhãn, tải dữ liệu</td><td>Extend</td><td>Giao diện không tự làm mới</td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-23</td><td>BR-21 · R-11 · HT-GAP-23</td><td>Quy ước thời gian</td><td>New</td><td>DB và app chạy UTC; bộ lọc cũ dùng <code>current_date</code></td><td><span class="chip no">High</span></td></tr>
+        <tr><td class="id">IA-24</td><td>BR-14, 20 · R-13</td><td><code>demoAuth</code>, <code>requireRole</code> + kiểm sở hữu</td><td>Reuse + New</td><td><code>req.user.patientId</code></td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-25</td><td>R-14 · HT-GAP-06</td><td>Bộ xử lý lỗi <code>server.js</code></td><td>Reuse hoặc Modify</td><td>Trả nguyên <code>error.message</code></td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-26</td><td>Mọi US</td><td><code>server.js</code>: router, khởi động</td><td>Extend</td><td>Test không gọi <code>start()</code></td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-27</td><td>BR-06, 03b, 18 · KC-05</td><td><code>db/migrate.js</code></td><td>Extend</td><td>Bảng và chỉ mục duy nhất mới, idempotent</td><td><span class="chip no">High</span></td></tr>
+        <tr><td class="id">IA-28</td><td>R-21, R-12</td><td><code>db/seed.js</code></td><td>Extend</td><td>Test <code>:89</code>, <code>:116</code> đỏ nếu seed có mục chờ Tim mạch / Da liễu</td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-29</td><td>Nguyên tắc VIII · mọi AC</td><td><code>tests/api.test.js</code></td><td>Extend</td><td>Khuôn test đồng thời <code>:178–189</code></td><td><span class="chip hotl">Medium</span></td></tr>
+        <tr><td class="id">IA-30</td><td>R-20</td><td>Chỉ mục cho truy vấn mới</td><td>Extend</td><td>Bảng mới</td><td><span class="chip line">Low</span></td></tr>
+        <tr><td class="id">IA-31</td><td>BR-25 · US-07</td><td>Dữ liệu chỉ số</td><td>New</td><td>Mốc thời gian của đề xuất</td><td><span class="chip line">Low</span></td></tr>
+        <tr><td class="id">IA-32</td><td>R-15 · AC-01.1</td><td>Dấu vết người gán / đổi ưu tiên</td><td>New</td><td>—</td><td><span class="chip line">Low</span></td></tr>
+        <tr><td class="id">IA-33</td><td>Nguyên tắc VII</td><td>Tài liệu, ADR</td><td>Extend</td><td>ADR mới</td><td><span class="chip line">Low</span></td></tr>
+        <tr><td class="id">IA-34</td><td>BR-22</td><td>Không có API chọn tay ứng viên</td><td>—</td><td>—</td><td><span class="chip line">Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="answer"><b>3 vùng bị ảnh hưởng nhiều nhất:</b> (1) quản lý slot: 2/3 sự kiện kích hoạt, thu hồi, giữ chỗ, khe hở giao dịch; (2) lịch hẹn: sự kiện hủy, chặn đặt slot đang giữ, tạo lịch khi chấp nhận; (3) phần mới hoàn toàn: mục chờ, đề xuất, chọn ứng viên, hết hạn theo thời gian. <b>Phát hiện mới, kiểm trên code:</b> nút "Mở lại" ở <code>staff.js:101–103</code> cho phép mở lại slot đang giữ; dữ liệu mẫu danh sách chờ làm đỏ 2 test cũ; lịch tạo từ đề xuất chưa có luật về hình thức khám; X ≥ 30 phút làm đề xuất còn hạn sau giờ khám.</p>
+
+  <p class="sub">Quyết định của Human cho các câu hỏi chặn Bước 2</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Câu hỏi</th><th>Quyết định</th></tr></thead>
+      <tbody>
+        <tr><td class="k">OQ-01 Staff mở lại slot đang giữ?</td><td><span class="decision">Từ chối (409)</span></td></tr>
+        <tr><td class="k">OQ-02 R-12 áp cho tạo / mở lại slot?</td><td><span class="decision">Có; response trả trạng thái thật</span></td></tr>
+        <tr><td class="k">OQ-03 Thay đổi cộng thêm vào response cũ?</td><td><span class="decision">Không; thông tin mới chỉ qua endpoint mới</span></td></tr>
+        <tr><td class="k">OQ-07 Sửa bộ xử lý lỗi chung?</td><td><span class="decision">Không; chỉ bọc lỗi trong code mới</span></td></tr>
+        <tr><td class="k">OQ-08 Bộ lọc "hôm nay" theo UTC?</td><td><span class="decision">Giữ nguyên</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="checkpoint">
+    <h4>Human checkpoint · Bước 1</h4>
+    <p class="approved">Đã duyệt · Nguyễn Kim Quý · 26/11/2026</p>
+    <ul>
+      <li><span>Task-specific Context đúng và đủ.</span></li>
+      <li><span>Không bỏ sót Requirement, AC, Business Rule quan trọng. <span class="ai-check">BR-01 → 25 và mọi AC của US-01 → 05 đều có dòng IA.</span></span></li>
+      <li><span>Module / service / API / data bị ảnh hưởng chính xác. <span class="ai-check">mỗi dòng có dẫn chứng <code>tệp:dòng</code> hoặc mã HT.</span></span></li>
+      <li><span>Phân loại Reuse / Extend / New hợp lý. <span class="ai-check">4 dòng cố ý để "X hoặc Y" vì phụ thuộc Bước 2.</span></span></li>
+      <li><span>Constraint và risk quan trọng đã nêu. <span class="ai-check">13 ràng buộc, 14 rủi ro.</span></span></li>
+      <li><span>Open Question cần làm rõ trước thiết kế đã được trả lời. <span class="ai-check">5 câu chặn Bước 2 đã quyết; 5 câu còn lại hoãn đến Bước 4.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───── A2 · BƯỚC 2 ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 2</span><h3>Architecture Exploration</h3></div>
+  <div class="question">
+    <span class="tag-q">Nhiệm vụ</span>
+    <p>Đề xuất 03 phương án khác nhau về cách tổ chức hoặc phối hợp thành phần (không chỉ khác chi tiết hiện thực); mỗi phương án nêu ý tưởng, Reuse, Extend / New, cách tích hợp, thay đổi API / interaction / data, Requirement giải quyết, ưu điểm, hạn chế, trade-off, rủi ro. Không chọn phương án cuối cùng.</p>
+  </div>
+  <p class="answer">Các quyết định ở Bước 1 gần như chốt luôn cách biểu diễn "slot đang giữ": slot mang <code>booked</code>, lý do nằm ở đề xuất đang chờ. Phần giống nhau này được tách thành 12 điểm nền tảng chung (CB-01 → CB-12), để ba phương án chỉ khác nhau ở <b>cách phối hợp</b>: đồng bộ hay bất đồng bộ, sự kiện được bắt bằng cách nào, xử lý theo thời gian chạy ở tiến trình nào.</p>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th></th><th>Option A · Đồng bộ trong giao dịch</th><th>Option B · Outbox + bộ xử lý trong app</th><th>Option C · Worker riêng + trigger DB</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Ý tưởng chính</td><td>Service cũ gọi một module nghiệp vụ dùng chung (<code>waitlistEngine</code>) ngay trong giao dịch của sự kiện; slot được giữ trước khi response trả về. Bộ quét trong app xử lý hết hạn</td><td>Service cũ chỉ ghi một dòng sự kiện bền (outbox) trong cùng giao dịch; một bộ xử lý duy nhất trong app chọn ứng viên và xử lý hết hạn theo chu kỳ</td><td>Trigger DB tự ghi sự kiện khi <code>slots.status</code> thành <code>available</code>; worker ở container riêng chọn ứng viên và xử lý hết hạn; code JS cũ gần như không sửa</td></tr>
+        <tr><td class="k">Reuse</td><td>Repository slot / lịch hẹn / bác sĩ; unique index; <code>bookAppointment</code>, danh sách slot trống; xác nhận; auth</td><td>Như A</td><td>Như A, thêm <code>cancelAppointment</code>, <code>createSlot</code> giữ nguyên</td></tr>
+        <tr><td class="k">Extend / New</td><td>New: engine, <code>waitlistService</code>, bộ quét, 2 repository. Modify: <code>createSlot</code>, <code>updateSlot</code></td><td>New: bảng sự kiện, bộ xử lý, <code>waitlistService</code>, repository. Extend: thêm 1 lệnh ghi ở 3 chỗ</td><td>New: trigger, bảng sự kiện, <code>worker.js</code> + container, bộ xử lý. Modify: <code>updateSlot</code></td></tr>
+        <tr><td class="k">Integration Approach</td><td>Gọi đồng bộ, cùng <code>client</code>, có SAVEPOINT tại 3 điểm kích hoạt</td><td>Ghi outbox tại 3 điểm kích hoạt; vòng lặp khởi chạy trong <code>start()</code></td><td>Trigger DB thay cho 3 điểm kích hoạt; worker tách tiến trình</td></tr>
+        <tr><td class="k">Requirement US / AC / BR</td><td>US-01 → 05; đúng nguyên văn BR-11, AC-02.1, OQ-02</td><td>US-01 → 05; BR-11, AC-02.1 chỉ đúng sau ≤ 1 chu kỳ</td><td>Như B; BR-01 được bắt ở mọi đường ghi slot</td></tr>
+        <tr><td class="k">Trade-off</td><td>Nhất quán tức thời, ít thành phần ↔ ghép chặt vào endpoint cũ, cần ngoại lệ Nguyên tắc III</td><td>Cô lập lỗi, đúng Nguyên tắc III ↔ cửa sổ trễ, thêm bảng và vòng lặp</td><td>Sửa ít code cũ nhất ↔ hành vi ẩn trong DB, thêm container</td></tr>
+        <tr><td class="k">Risk / Assumption</td><td>Lỗi engine làm hỏng endpoint cũ; tranh chấp khóa; cần Tech Lead cho phép module dùng chung</td><td>Slot hiện trống vài giây, người đặt trực tiếp lấy mất; xử lý muộn</td><td>Trigger lặp vòng; thứ tự khởi động; khó debug</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="answer"><b>Hướng đã cân nhắc nhưng loại (9):</b> thêm giá trị <code>status</code> mới (trái OQ-03); giữ <code>available</code> rồi lọc bằng truy vấn (trái OQ-02); điều phối ở tầng route (trái ADR-006); <code>EventEmitter</code> trong tiến trình (mất sự kiện khi khởi động lại); toàn bộ luật bằng PL/pgSQL (trái Nguyên tắc III); chỉ kiểm hạn "lười" (không bảo đảm BR-25); thư viện lập lịch, hàng đợi, <code>pg_cron</code> (thêm dependency); gọi <code>bookAppointment</code> từ service khác; dời lịch đã có (ngoài MVP).</p>
+  <p class="answer"><b>Quyết định của Human:</b> <span class="decision">cho phép module nghiệp vụ dùng chung kèm ADR mới (A khả thi); chấp nhận cửa sổ trễ (B, C khả thi); chấp nhận container worker và trigger DB (C khả thi); "cùng lúc" trong AC-02.9 chỉ là trong cùng một thao tác.</span></p>
+
+  <div class="checkpoint">
+    <h4>Human checkpoint · Bước 2</h4>
+    <p class="approved">Đã duyệt · Nguyễn Kim Quý · 26/11/2026</p>
+    <ul>
+      <li><span>Các phương án khác nhau về architectural approach. <span class="ai-check">khác ở 3 trục: đồng bộ / bất đồng bộ; gọi trực tiếp / outbox / trigger; 1 hay 2 tiến trình.</span></span></li>
+      <li><span>Mỗi phương án giải quyết các Requirement quan trọng.</span></li>
+      <li><span>Không bỏ sót khả năng Reuse. <span class="ai-check">CB-01 biến IA-10, 11, 12 thành Extend / Reuse.</span></span></li>
+      <li><span>Không có component mới thiếu lý do. <span class="ai-check">3 / 4 / 6 thành phần mới, mỗi cái có IA tương ứng.</span></span></li>
+      <li><span>Không có phương án thay đổi quá lớn so với Requirement. <span class="ai-check">C là phương án lớn nhất, được giữ để có không gian so sánh.</span></span></li>
+      <li><span>Assumption / Open Question ảnh hưởng tính khả thi đã được trả lời.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───── A2 · BƯỚC 3 ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 3</span><h3>Architecture Evaluation and Decision</h3></div>
+  <div class="question">
+    <span class="tag-q">Nhiệm vụ</span>
+    <p>Chọn tiêu chí thực sự quan trọng, so sánh 3 phương án, chỉ ra trade-off, rủi ro, thông tin còn thiếu; đưa ra recommendation; phản biện bằng vai Reviewer độc lập. Quyết định cuối cùng thuộc về Software Architect.</p>
+  </div>
+  <p class="answer">Trọng số đặt theo mức tiêu chí <b>phân biệt</b> được các phương án trong bài toán này. Độ tin cậy cao nhất (20) vì rủi ro lớn nhất là đồng thời và xử lý theo thời gian. Security &amp; Privacy và Khả năng mở rộng chỉ 3 vì gần như ngang nhau ở cả 3 phương án (dùng chung cơ chế kiểm sở hữu, bọc lỗi; MVP chạy một tiến trình). Thêm tiêu chí "Mức độ đáp ứng Requirement" vì prompt có mà mẫu không có. Điểm 1 → 5, so tương đối giữa 3 phương án.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tiêu chí</th><th>Trọng số</th><th>Phương án A</th><th>Phương án B</th><th>Phương án C</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Mức độ đáp ứng Requirement</td><td>15</td><td>5</td><td>4</td><td>4</td></tr>
+        <tr><td class="k">Phù hợp kiến trúc hiện tại</td><td>15</td><td>4</td><td>4</td><td>2</td></tr>
+        <tr><td class="k">Độ đơn giản triển khai</td><td>10</td><td>4</td><td>3</td><td>2</td></tr>
+        <tr><td class="k">Khả năng bảo trì</td><td>10</td><td>3</td><td>4</td><td>2</td></tr>
+        <tr><td class="k">Khả năng mở rộng</td><td>3</td><td>2</td><td>3</td><td>4</td></tr>
+        <tr><td class="k">Độ tin cậy</td><td>20</td><td>4</td><td>4</td><td>3</td></tr>
+        <tr><td class="k">Security &amp; Privacy</td><td>3</td><td>4</td><td>4</td><td>3</td></tr>
+        <tr><td class="k">Chi phí vận hành</td><td>4</td><td>5</td><td>4</td><td>2</td></tr>
+        <tr><td class="k">Khả năng rollback</td><td>5</td><td>3</td><td>4</td><td>4</td></tr>
+        <tr><td class="k">Mức độ phù hợp với đội ngũ</td><td>7</td><td>4</td><td>3</td><td>2</td></tr>
+        <tr><td class="k">Thời gian triển khai</td><td>8</td><td>4</td><td>3</td><td>2</td></tr>
+        <tr><td class="k"><b>Tổng điểm</b> (thang 5)</td><td><b>100</b></td><td><b>3.98</b></td><td><b>3.72</b></td><td><b>2.69</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="answer"><b>Độ nhạy:</b> thử 4 bộ trọng số. C đứng cuối ở mọi kịch bản. A đứng đầu 3/4; khi ưu tiên bảo trì và mở rộng dài hạn thì B vượt (3.77 so với 3.65). Khoảng cách A–B nhỏ, nên đây là lựa chọn thật. <b>AI khuyến nghị A</b> vì đúng nguyên văn BR-11 và OQ-02, cùng khuôn giao dịch + khóa dòng + chỉ mục duy nhất của hệ thống (ADR-004), ít thành phần, vừa nguồn lực workshop; kèm 4 điều kiện bắt buộc ĐK-1 → ĐK-4.</p>
+
+  <p class="sub">Prompt phản biện và kết quả</p>
+  <p class="answer"><i>"Đóng vai một Software Architecture Reviewer độc lập, chưa tham gia thiết kế. Hãy phản biện kết quả đánh giá: chỉ ra giả định chưa hợp lý trong tiêu chí, trọng số, điểm số; phát hiện rủi ro còn bỏ sót, nhất là đồng thời, xử lý theo thời gian, lỗi lan sang endpoint cũ; nêu trường hợp B hoặc C phù hợp hơn A; đề xuất câu hỏi Architect nên trả lời trước khi chốt. Không đề xuất phương án thứ tư, không thêm Business Rule."</i></p>
+  <ul class="plain">
+    <li><b>RV-01:</b> tiêu chí Requirement có thể đang thưởng A hai lần, vì Human đã chấp nhận cửa sổ trễ. Kiểm bằng kịch bản giảm trọng số: A vẫn hơn, nhưng chỉ 0.10.</li>
+    <li><b>RV-02:</b> SAVEPOINT chặn được lỗi nhưng không chặn được <b>độ chậm</b> lan sang endpoint hủy lịch. Đã thêm ĐK-2 (giới hạn chờ khóa).</li>
+    <li><b>RV-06:</b> bộ quét và một request có thể cùng chuyển người kế tiếp cho một slot. Đã thêm quy tắc "kiểm lại sau khi khóa".</li>
+  </ul>
+  <p class="note">Phần phản biện do cùng AI đã thiết kế thực hiện nên không độc lập thật sự; prompt được ghi sẵn để chạy lại ở một phiên AI mới.</p>
+
+  <p class="sub">Architecture Decision</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Nội dung</th><th>Quyết định của nhóm</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Phương án AI đề xuất cao nhất</td><td>A · Đồng bộ trong giao dịch (3.98 / 5)</td></tr>
+        <tr><td class="k">Phương án nhóm lựa chọn</td><td><span class="decision">A · Đồng bộ trong giao dịch</span></td></tr>
+        <tr><td class="k">Lý do lựa chọn</td><td>Đúng nguyên văn BR-11, AC-02.1, OQ-02: slot được giữ trước khi response trả về; cùng khuôn ADR-004; ít thành phần mới nhất, không thêm tiến trình; vừa nguồn lực và thời gian; test theo AC đơn giản nhất</td></tr>
+        <tr><td class="k">Trade-off chấp nhận</td><td>Logic mới gắn chặt vào 3 endpoint cũ; dùng ngoại lệ Nguyên tắc III kèm ADR mới; tranh chấp khóa cao hơn B; bảo trì và mở rộng dài hạn kém B</td></tr>
+        <tr><td class="k">Rủi ro còn lại</td><td>Lỗi / chậm của engine trong endpoint cũ (giảm bằng SAVEPOINT và giới hạn chờ khóa vài giây, cấu hình được); thứ tự khóa slot → đề xuất → mục chờ; <code>booked</code> mang 3 nghĩa; giả định một tiến trình. Có cờ tắt chức năng, mặc định bật</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="checkpoint">
+    <h4>Human checkpoint · Architecture Decision</h4>
+    <p class="approved">Đã quyết định · Nguyễn Kim Quý · 26/11/2026</p>
+    <ul>
+      <li><span>Rà soát kết quả đánh giá của AI.</span></li>
+      <li><span>Thảo luận trade-off giữa các phương án. <span class="ai-check">A và B phụ thuộc ưu tiên MVP hay dài hạn.</span></span></li>
+      <li><span>Xem xét nguồn lực, thời gian, chiến lược phát triển. <span class="ai-check">bài cá nhân, thời gian workshop.</span></span></li>
+      <li><span>Quyết định phương án cuối cùng: A.</span></li>
+      <li><span>Ghi nhận rủi ro chấp nhận và giả định cần theo dõi.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───── A2 · BƯỚC 4 ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 4</span><h3>Component and Responsibility Design (Architecture Blueprint)</h3></div>
+  <div class="question">
+    <span class="tag-q">Nhiệm vụ</span>
+    <p>Chi tiết hóa Architecture Decision qua 3 view: Structural (component, Reuse / Extend / New, responsibility, requirement), Interaction (critical flow "slot khả dụng → chọn bệnh nhân → gửi offer → xử lý phản hồi", main flow và exception flow), Data &amp; State (entity, state, transition, ràng buộc consistency / concurrency / idempotency).</p>
+  </div>
+  <p class="answer"><b>Quyết định của Human trước khi chi tiết hóa:</b> <span class="decision">X phải dưới 30 phút; bệnh nhân chọn hình thức khám khi chấp nhận; dấu "hết ứng viên" tồn tại đến khi slot được đặt hoặc chặn; BR-03c vĩnh viễn; không có dữ liệu mẫu danh sách chờ; staff chặn slot đang giữ bằng nút trên màn hình Danh sách chờ, gọi <code>PUT /api/slots/:id</code> có sẵn.</span></p>
+
+  <p class="sub">High-Level Architecture</p>
+  <div class="flow">
+    <span class="tag">Route mới / cũ</span><span class="arrow">→</span><span class="tag">waitlistService · offerService · appointmentService · slotService · expirySweeper</span><span class="arrow">→</span><span class="tag">waitlistEngine (module dùng chung, nhận client)</span><span class="arrow">→</span><span class="tag">Repository</span><span class="arrow">→</span><span class="tag">PostgreSQL</span>
+  </div>
+
+  <p class="sub">Structural View</p>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>Component</th><th>Reuse / New / Extend</th><th>Responsibility</th><th>Requirement liên quan</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><code>bookAppointment</code>, danh sách slot trống, <code>searchDoctors</code></td><td><span class="chip yes">Reuse</span></td><td>Slot đang giữ mang <code>booked</code> nên tự bị chặn đặt (409 cũ) và ẩn khỏi danh sách giờ trống</td><td>BR-11 · AC-02.1</td></tr>
+        <tr><td class="k">Xác nhận, danh sách lịch hẹn; auth; <code>errors.js</code>, <code>validate.js</code>; unique index cũ</td><td><span class="chip yes">Reuse</span></td><td>Lịch tạo từ đề xuất xử lý như lịch thường; 403 theo vai trò; phòng thủ cuối khi chấp nhận</td><td>BR-09 · AC-01.6, 03.8, 03.12, 05.3</td></tr>
+        <tr><td class="k"><code>doctorRepository</code></td><td><span class="chip yes">Reuse</span> + Extend nhỏ</td><td>Chọn chuyên khoa, bác sĩ; thêm <code>findById</code> để kiểm bác sĩ thuộc chuyên khoa</td><td>BR-18 · AC-01.2, 01.4</td></tr>
+        <tr><td class="k"><code>slotRepository</code>, <code>appointmentRepository</code></td><td><span class="chip ai">Extend</span></td><td>Thêm hàm nhận <code>client</code>, ngữ cảnh slot theo giờ VN, kiểm trùng giờ</td><td>BR-03a, 13, 21, 23</td></tr>
+        <tr><td class="k"><code>appointmentService.cancelAppointment</code></td><td><span class="chip ai">Extend</span></td><td>Sau khi giải phóng slot, gọi engine trong cùng giao dịch, bọc SAVEPOINT và giới hạn chờ khóa</td><td>BR-01a · ĐK-1, ĐK-2</td></tr>
+        <tr><td class="k"><code>slotService.createSlot</code></td><td><span class="chip hotl">Modify</span></td><td>Chuyển sang giao dịch, gọi engine, response trả trạng thái thật</td><td>BR-01c · AC-02.4b · OQ-02</td></tr>
+        <tr><td class="k"><code>slotService.updateSlot</code></td><td><span class="chip hotl">Modify</span></td><td>Giao dịch + khóa slot; mở lại slot đang giữ ⇒ 409; mở lại slot bị chặn ⇒ kích hoạt; chặn / đổi giờ slot đang giữ ⇒ thu hồi</td><td>BR-01b, 15 · AC-02.4a, 03.6 · OQ-01</td></tr>
+        <tr><td class="k"><code>domain/waitlistEngine</code></td><td><span class="chip no">New</span></td><td><b>Nơi duy nhất</b> chứa luật chọn ứng viên và vòng đời đề xuất: kích hoạt, chuyển người kế tiếp, thu hồi, dấu hết ứng viên</td><td>BR-01 → 04, 06, 07, 10 → 13, 15, 16, 21, 23</td></tr>
+        <tr><td class="k"><code>waitlistService</code></td><td><span class="chip no">New</span></td><td>Thêm / xem mục chờ, tra cứu bệnh nhân, theo dõi slot, đổi ưu tiên, gỡ, rời</td><td>US-01, 05, 06, 08 · BR-05, 14, 18, 19, 20, 24</td></tr>
+        <tr><td class="k"><code>offerService</code></td><td><span class="chip no">New</span></td><td>Bệnh nhân xem, chấp nhận, từ chối đề xuất; kiểm sở hữu và trạng thái</td><td>US-03 · BR-07 → 10, 14, 20, 23</td></tr>
+        <tr><td class="k"><code>expirySweeper</code></td><td><span class="chip no">New</span></td><td>Quét đề xuất đến hạn mỗi ≤ 30 giây, chạy ngay khi khởi động; test gọi trực tiếp</td><td>BR-07, 10, 25 · AC-04.1, 04.6</td></tr>
+        <tr><td class="k"><code>config/waitlist.js</code></td><td><span class="chip no">New</span></td><td>X (1 → 29 phút), cờ tắt chức năng, giới hạn chờ khóa, chu kỳ quét; sai thì dùng mặc định + cảnh báo</td><td>BR-07, 25 · AC-04.7 · ĐK-2, ĐK-4</td></tr>
+        <tr><td class="k">3 repository mới, <code>waitlist.routes.js</code></td><td><span class="chip no">New</span></td><td>SQL tham số hóa cho dữ liệu mới; 11 endpoint mới (API-1 → API-10), mỗi route gọi một hàm service</td><td>INV-1 → 3, 6 · NA-01 → 08</td></tr>
+        <tr><td class="k">Frontend <code>offers.js</code>, <code>waitlist.js</code> (+ <code>main.js</code>, <code>state.js</code>, <code>index.html</code>)</td><td><span class="chip no">New</span> + Extend</td><td>Bệnh nhân: đề xuất, đếm ngược, tự tải lại 30 giây và khi mở tab, huy hiệu. Staff: danh sách chờ, slot đang giữ (nút Chặn slot, cờ quá hạn), hết ứng viên, cần xử lý tay</td><td>BR-17, 20 · AC-03.2, 05.1, 05.2</td></tr>
+        <tr><td class="k"><code>migrate.js</code>, <code>seed.js</code>, <code>server.js</code>, test, ADR-008 / 009</td><td><span class="chip ai">Extend</span></td><td>Bảng và chỉ mục mới; reset bảng mới; gắn router trước 404; chạy test tuần tự; tài liệu trước code</td><td>KC-05, 07, 09 · Nguyên tắc VII</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="sub">Interaction View · critical flow (main flow)</p>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>Step</th><th>Actor / Comp.</th><th>Action</th><th>API / Event</th></tr></thead>
+      <tbody>
+        <tr><td class="id">1</td><td>Linh → <code>appointmentService</code></td><td>Hủy lịch; khóa lịch hẹn, lịch → <code>cancelled</code>, slot S → <code>available</code> (code cũ)</td><td><code>POST /api/appointments/:id/cancel</code></td></tr>
+        <tr><td class="id">2</td><td><code>appointmentService</code> → engine</td><td>SAVEPOINT + giới hạn chờ khóa; phát sự kiện slot khả dụng</td><td>EV-01 SlotBecameAvailable</td></tr>
+        <tr><td class="id">3</td><td>engine</td><td>Đọc ngữ cảnh slot, kiểm BR-13 theo giờ VN; lấy ứng viên đã lọc và xếp hạng</td><td>—</td></tr>
+        <tr><td class="id">4</td><td>engine</td><td>Tạo đề xuất cho Nhi, hạn = bây giờ + X (chốt lúc tạo); slot S → <code>booked</code> (đang giữ)</td><td>Đề xuất <code>pending</code></td></tr>
+        <tr><td class="id">5</td><td><code>appointmentService</code></td><td>Commit; trả response cũ</td><td>HT-API-16 (không đổi)</td></tr>
+        <tr><td class="id">6</td><td>Nhi → <code>offerService</code></td><td>Xem đề xuất, thời gian còn lại</td><td><code>GET /api/my-offers</code></td></tr>
+        <tr><td class="id">7</td><td>Nhi → <code>offerService</code></td><td>Chấp nhận, chọn hình thức khám; khóa slot rồi khóa đề xuất</td><td><code>POST /api/offers/:id/accept</code></td></tr>
+        <tr><td class="id">8</td><td><code>offerService</code></td><td>Kiểm BR-08: của Nhi, đang chờ, còn hạn, không trùng giờ</td><td>—</td></tr>
+        <tr><td class="id">9</td><td><code>offerService</code></td><td>Đề xuất → <code>accepted</code> (câu lệnh có điều kiện); tạo lịch <code>booked</code>; mục chờ → đã đáp ứng; commit</td><td>EV-09 OfferAccepted</td></tr>
+        <tr><td class="id">10</td><td>Staff</td><td>Thấy lịch mới, xác nhận như thường</td><td><code>POST /api/appointments/:id/confirm</code> (Reuse)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub">Exception / Alternative flows quan trọng</p>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>Tình huống</th><th>Xử lý</th><th>AC</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Không có ứng viên / slot dưới 30 phút</td><td>Không tạo đề xuất; slot giữ <code>available</code></td><td>AC-02.5, 02.6, 02.10, 02.11</td></tr>
+        <tr><td class="k">Từ chối / không phản hồi đến hạn</td><td>Đề xuất kết thúc; engine chuyển người kế tiếp, hoặc trả slot về đặt thường và đặt dấu hết ứng viên</td><td>AC-03.3, 03.4, 04.1 → 04.4</td></tr>
+        <tr><td class="k">Chấp nhận sau hạn</td><td>409 "Đề xuất đã hết hạn"; nếu bộ quét chưa chạy thì chuyển hết hạn và chuyển người kế tiếp ngay</td><td>AC-03.5</td></tr>
+        <tr><td class="k">Hai yêu cầu chấp nhận / chấp nhận đúng lúc hết hạn</td><td>Khóa slot tuần tự hóa; câu lệnh có điều kiện bảo đảm một kết quả</td><td>AC-03.8, 04.5</td></tr>
+        <tr><td class="k">Staff chặn / đổi giờ slot đang giữ</td><td>Thu hồi, không chuyển người; chặn: slot bị chặn; đổi giờ: slot về trống</td><td>AC-03.6</td></tr>
+        <tr><td class="k">Chấp nhận khi đã có lịch trùng giờ</td><td>Đề xuất coi như từ chối, chuyển người kế tiếp, commit rồi trả 409</td><td>AC-03.7</td></tr>
+        <tr><td class="k">Engine lỗi trong endpoint cũ</td><td>Quay về SAVEPOINT; slot đặt thường; ghi dấu "cần xử lý tay"; endpoint cũ trả như hiện nay</td><td>ĐK-1</td></tr>
+        <tr><td class="k">Staff mở lại / bệnh nhân khác đặt trực tiếp slot đang giữ</td><td>409</td><td>OQ-01 · BR-11</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="sub">API &amp; Event Catalogue (endpoint mới)</p>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>Endpoint</th><th>Vai trò</th><th>Mục đích</th><th>Truy về</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><code>GET /api/patients?q=</code></td><td>staff</td><td>Chọn bệnh nhân (chỉ mã, tên)</td><td>US-01</td></tr>
+        <tr><td class="k"><code>POST /api/waitlist</code> · <code>GET /api/waitlist</code></td><td>staff</td><td>Thêm mục chờ · danh sách chờ kèm đề xuất gần nhất</td><td>US-01, US-05</td></tr>
+        <tr><td class="k"><code>GET /api/waitlist/slots</code></td><td>staff</td><td>Slot đang giữ (cờ quá hạn), hết ứng viên, cần xử lý tay</td><td>AC-05.2</td></tr>
+        <tr><td class="k"><code>GET /api/my-offers</code></td><td>patient</td><td>Đề xuất của tôi, <code>serverTime</code>; không có mức ưu tiên</td><td>AC-03.2</td></tr>
+        <tr><td class="k"><code>POST /api/offers/:id/accept</code> · <code>/decline</code></td><td>patient</td><td>Chấp nhận (chọn hình thức khám) · từ chối</td><td>US-03</td></tr>
+        <tr><td class="k"><code>POST /api/waitlist/:id/priority</code> · <code>/remove</code></td><td>staff</td><td>Đổi ưu tiên · gỡ</td><td>US-06 (Should)</td></tr>
+        <tr><td class="k"><code>GET /api/my-waitlist</code> · <code>POST /api/my-waitlist/:id/leave</code></td><td>patient</td><td>Xem mục chờ · tự rời</td><td>US-08 (Should)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">16 endpoint cũ giữ nguyên request / response. Sự kiện nội bộ (EV-01 → EV-09) là lời gọi đồng bộ vào engine trong giao dịch của bên phát; không có message bus.</p>
+
+  <p class="sub">Data / State View</p>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>Entity</th><th>Reuse / Extend / New</th><th>Purpose</th><th>Requirement / Rule</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><code>patients</code>, <code>users</code>, <code>specializations</code>, <code>doctors</code></td><td><span class="chip yes">Reuse</span></td><td>Ứng viên, người thêm / đổi ưu tiên, lọc chuyên khoa</td><td>BR-02, 18 · R-15</td></tr>
+        <tr><td class="k"><code>slots</code></td><td><span class="chip yes">Reuse</span> (không đổi bảng)</td><td>Slot đang giữ = <code>booked</code> + đề xuất <code>pending</code></td><td>BR-11, 12 · OQ-03</td></tr>
+        <tr><td class="k"><code>appointments</code></td><td><span class="chip yes">Reuse</span></td><td>Lịch tạo khi chấp nhận</td><td>BR-09 · OQ-05</td></tr>
+        <tr><td class="k"><code>waitlist_entries</code></td><td><span class="chip no">New</span></td><td>Mục chờ: ưu tiên 3 mức, thời điểm vào không reset, người thêm / đổi / gỡ</td><td>BR-04, 05, 18, 19, 24 · INV-3</td></tr>
+        <tr><td class="k"><code>waitlist_offers</code></td><td><span class="chip no">New</span></td><td>Đề xuất: 5 trạng thái, hạn chốt lúc tạo, lý do kết thúc, lịch hẹn được tạo</td><td>BR-06, 07, 10, 15, 23, 25 · INV-1, 2, 6</td></tr>
+        <tr><td class="k"><code>waitlist_exhausted_slots</code></td><td><span class="chip no">New</span></td><td>Dấu "hết ứng viên" / "cần xử lý tay"; chỉ hiện khi slot còn trống</td><td>BR-12, 17 · AC-05.2 · OQ-06</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="flow">
+    <span class="tag">Đề xuất: pending</span><span class="arrow">→</span><span class="tag">accepted</span><span class="arrow">|</span><span class="tag">declined</span><span class="arrow">|</span><span class="tag">expired</span><span class="arrow">|</span><span class="tag">revoked</span>
+    <span class="note">· Slot: Trống → Đang giữ → Đã đặt / Trống (hết ứng viên) / Bị chặn · Mục chờ: waiting → fulfilled / left / removed</span>
+  </div>
+  <p class="answer"><b>Ràng buộc nhất quán:</b> chỉ mục duy nhất có điều kiện cho 1 đề xuất đang chờ / slot, 1 đề xuất đang chờ / bệnh nhân, 1 mục chờ hoạt động / bệnh nhân / chuyên khoa; mọi chuyển trạng thái dùng câu lệnh có điều kiện (idempotent); thứ tự khóa slot → đề xuất → mục chờ; so hạn bằng <code>clock_timestamp()</code>; chỉ engine được đổi <code>slots.status</code> vì lý do danh sách chờ.</p>
+
+  <div class="checkpoint">
+    <h4>Human checkpoint · Bước 4</h4>
+    <p class="approved">Đã duyệt · Nguyễn Kim Quý · 26/11/2026</p>
+    <ul>
+      <li><span>Component boundary và responsibility hợp lý. <span class="ai-check">mỗi BR có đúng một thành phần chịu trách nhiệm.</span></span></li>
+      <li><span>Ưu tiên Reuse → Extend → New. <span class="ai-check">không đổi bảng <code>slots</code>; BR-11 thực thi bằng code cũ.</span></span></li>
+      <li><span>Không có component / API / entity thiếu lý do.</span></li>
+      <li><span>Critical flow thực hiện đúng Requirement.</span></li>
+      <li><span>Data ownership và State Transition rõ ràng.</span></li>
+      <li><span>Mọi design element truy vết được về Requirement / AC / BR hoặc ràng buộc kỹ thuật.</span></li>
+      <li><span>Điểm AI tự giả định đã được xác nhận. <span class="ai-check">dấu hết ứng viên chỉ đặt sau khi có đề xuất; đổi giờ ⇒ slot trống; test chạy tuần tự; tự tải lại 30 giây.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───── A2 · BƯỚC 5.1 ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 5.1</span><h3>Security and Reliability Review</h3></div>
+  <div class="question">
+    <span class="tag-q">Nhiệm vụ</span>
+    <p>Review thiết kế theo Security &amp; Privacy, Concurrency &amp; Data Consistency, Failure Handling &amp; Recovery, Business Risks; bắt buộc xét 3 tình huống: hai bệnh nhân chấp nhận cùng một slot gần như đồng thời; notification thất bại nhưng offer vẫn đếm thời gian; bệnh nhân chấp nhận sau khi offer hết hạn. Không đổi Business Rule.</p>
+  </div>
+  <div class="grid2">
+    <div class="box">
+      <h4>Hai bệnh nhân chấp nhận cùng một slot</h4>
+      <p>Không thể có hai đề xuất hợp lệ cùng lúc cho một slot (chỉ mục duy nhất). Cả hai yêu cầu đi qua khóa slot; người có đề xuất hợp lệ thành công, người kia nhận 409. Unique index cũ là lớp phòng thủ cuối. <b>Điểm yếu tìm thấy:</b> <code>now()</code> là thời điểm bắt đầu giao dịch, nên yêu cầu chờ khóa qua mốc hạn vẫn được coi là còn hạn. Sửa: dùng <code>clock_timestamp()</code>.</p>
+    </div>
+    <div class="box">
+      <h4>Thông báo thất bại, đồng hồ vẫn chạy</h4>
+      <p>Không có kênh gửi; "thất bại" nghĩa là bệnh nhân không thấy đề xuất. Đồng hồ không dừng (dừng là đổi BR-07). Server vẫn hết hạn và chuyển người đúng hạn; bệnh nhân vẫn ở danh sách chờ nhưng mất slot đó vĩnh viễn. Rủi ro đã chấp nhận ở R-06; bổ sung tải lại khi mở tab và huy hiệu "Có đề xuất mới".</p>
+    </div>
+    <div class="box">
+      <h4>Chấp nhận sau khi hết hạn</h4>
+      <p>409 "Đề xuất đã hết hạn", không tạo lịch. Nếu bộ quét chưa chạy, yêu cầu chấp nhận tự chuyển đề xuất sang hết hạn và chuyển người kế tiếp ngay. Đếm ngược theo giờ server; về 0 thì khóa nút. Không thêm thời gian ân hạn (sẽ đổi BR-07).</p>
+    </div>
+  </div>
+
+  <p class="sub">Top Risk Review</p>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>Tình huống rủi ro</th><th>Tác động</th><th>Mitigation đề xuất</th><th>Human cần quyết định?</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Hai bệnh nhân chấp nhận cùng một slot</td><td>Nếu sai: hai lịch ở một slot. Theo thiết kế: không xảy ra</td><td>Chỉ mục duy nhất, khóa slot, câu lệnh có điều kiện, unique index cũ; <code>clock_timestamp()</code>; test bế tắc</td><td>Không</td></tr>
+        <tr><td class="k">Thông báo thất bại, đồng hồ vẫn chạy</td><td>Bệnh nhân bỏ lỡ và mất slot; tỷ lệ hết hạn tăng</td><td>Tự tải lại 30 giây, giờ server; tải lại khi mở tab; huy hiệu trên menu</td><td><span class="decision">Có · chọn tải lại khi mở tab + huy hiệu</span></td></tr>
+        <tr><td class="k">Chấp nhận sau khi hết hạn</td><td>Nếu sai: lịch ở slot đã chuyển cho người khác</td><td>Hết hạn tức thời khi gặp; câu lệnh có điều kiện; khóa nút khi hết giờ</td><td>Không</td></tr>
+        <tr><td class="k">Bộ quét ngừng chạy</td><td>Slot kẹt "đang giữ", vi phạm BR-25</td><td>Bắt lỗi theo chu kỳ và theo đề xuất; cờ quá hạn trên màn hình staff</td><td><span class="decision">Có · thêm cờ quá hạn</span></td></tr>
+        <tr><td class="k">Lộ mức ưu tiên y tế</td><td>Lộ dữ liệu nhạy cảm</td><td>API bệnh nhân không chọn cột; log không ghi; test khẳng định</td><td>Không</td></tr>
+        <tr><td class="k">Engine lỗi trong endpoint cũ, sự kiện mất</td><td>Bệnh nhân chờ không được xét; staff không biết</td><td>SAVEPOINT; ghi dấu "cần xử lý tay"</td><td><span class="decision">Có · ghi dấu</span></td></tr>
+        <tr><td class="k">Cấu hình sai dừng cả app</td><td>Chức năng mới làm hỏng luồng đặt lịch cũ</td><td>Dùng mặc định + cảnh báo trong log</td><td><span class="decision">Có · dùng mặc định</span></td></tr>
+        <tr><td class="k">Lộ SQL qua luồng thu hồi</td><td>Endpoint cũ trả nguyên văn lỗi PostgreSQL</td><td>Bọc lỗi phần mới thành thông báo tiếng Việt</td><td>Không</td></tr>
+        <tr><td class="k">Chuỗi đề xuất dài, mục chờ không hạn, tranh chấp khóa, BR-03c vĩnh viễn</td><td>Slot bị giữ lâu rồi bỏ trống; slot rơi về đặt thường dù còn người chờ</td><td>Không có biện pháp nếu không đổi luật; theo dõi dữ liệu, giảm X bằng cấu hình</td><td><span class="decision">Có · chấp nhận cả 4</span></td></tr>
+        <tr><td class="k">Xác thực demo giả mạo được</td><td>Mạo danh bệnh nhân để phản hồi đề xuất</td><td>Giữ ADR-002; kiểm sở hữu ở service</td><td>Không (đã có ADR-002)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="checkpoint">
+    <h4>Human checkpoint · Bước 5.1</h4>
+    <p class="approved">Đã quyết định · Nguyễn Kim Quý · 26/11/2026</p>
+    <ul>
+      <li><span>Xác nhận mức độ rủi ro.</span></li>
+      <li><span>Chấp nhận hoặc từ chối rủi ro. <span class="ai-check">chấp nhận 4 rủi ro không xử lý được nếu không đổi luật.</span></span></li>
+      <li><span>Lựa chọn biện pháp xử lý. <span class="ai-check">các sửa kỹ thuật không đổi luật đã đưa vào blueprint.</span></span></li>
+      <li><span>Quyết định trade-off chi phí, vận hành, trải nghiệm. <span class="ai-check">thêm ghi người gỡ mục chờ.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───── A2 · BƯỚC 5.2 ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Bước 5.2</span><h3>Requirement Traceability Review</h3></div>
+  <div class="question">
+    <span class="tag-q">Nhiệm vụ</span>
+    <p>Với mỗi Requirement / User Story: component chịu trách nhiệm, đã đáp ứng chưa, AC đã hỗ trợ chưa, BR có bị bỏ sót không, có component không phục vụ requirement nào không. Liệt kê Missing Requirements / AC / BR, Unused Components, Open Questions, Improvement Suggestions.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>Requirement</th><th>Component</th><th>Status</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="k">US-01 Thêm vào danh sách chờ</td><td><code>waitlistService</code>, repository mục chờ / bệnh nhân</td><td><span class="chip yes">Có</span></td><td>AC-01.4 thiếu hàm tra theo mã, đã bổ sung</td></tr>
+        <tr><td class="k">US-02 Chọn &amp; gửi đề xuất</td><td>engine, 3 điểm kích hoạt</td><td><span class="chip yes">Có</span></td><td>AC-02.9 không phát sinh trong MVP (không thao tác nào làm hai slot khả dụng cùng lúc)</td></tr>
+        <tr><td class="k">US-03 Bệnh nhân phản hồi</td><td><code>offerService</code>, engine</td><td><span class="chip yes">Có</span></td><td>12/12 AC</td></tr>
+        <tr><td class="k">US-04 Hết hạn → người kế</td><td><code>expirySweeper</code>, engine, cấu hình</td><td><span class="chip yes">Có</span></td><td>AC-04.7 chưa test được, đã sửa: đọc X mỗi lần tạo đề xuất</td></tr>
+        <tr><td class="k">US-05 Staff xem kết quả</td><td><code>waitlistService</code>, frontend staff</td><td><span class="chip yes">Có</span></td><td>3/3 AC</td></tr>
+        <tr><td class="k">US-06, US-08 (Should)</td><td><code>waitlistService</code>, engine (thu hồi)</td><td><span class="chip yes">Có</span></td><td>Thiết kế đủ; AC-06.1 → 06.8, AC-08.1 → 08.6 bổ sung và được duyệt 26/11 (Phụ lục A)</td></tr>
+        <tr><td class="k">US-07, US-09 (Could)</td><td>Dữ liệu đề xuất, <code>GET /api/my-offers</code></td><td><span class="chip hotl">Một phần</span></td><td>US-07 chỉ có dữ liệu (ngoài MVP, Q15 Open); US-09 phủ bởi lý do kết thúc</td></tr>
+        <tr><td class="k">US-10 → 13 (Won't)</td><td>—</td><td><span class="chip line">Chưa có</span></td><td>Cố ý, ngoài MVP</td></tr>
+        <tr><td class="k">BR-25 ≤ 60 giây + theo dõi tỷ lệ hết hạn</td><td><code>expirySweeper</code>; dữ liệu đề xuất</td><td><span class="chip yes">Có</span></td><td>Theo dõi bằng truy vấn SQL ghi trong tài liệu vận hành</td></tr>
+        <tr><td class="k">Success Criteria (3) số cuộc gọi thủ công</td><td>—</td><td><span class="chip line">Chưa có</span></td><td>Hệ thống không ghi nhận cuộc gọi; liên quan Q15</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid2">
+    <div class="box">
+      <h4>Kết quả kiểm truy vết</h4>
+      <ul>
+        <li><b>AC:</b> 41 AC của story Must: 40 Có, 1 không phát sinh (AC-02.9).</li>
+        <li><b>BR:</b> 25/25 có thành phần chịu trách nhiệm.</li>
+        <li><b>Unused Components:</b> không có.</li>
+        <li><b>Impact Analysis:</b> IA-30 (chỉ mục truy vấn) là dòng duy nhất chưa xử lý, đã bổ sung.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>Missing, Open Questions, Improvements</h4>
+      <ul>
+        <li><b>Missing AC:</b> US-06, US-08 chưa có AC → <span class="decision">vào WB-3; AC đã viết và được duyệt 26/11</span>.</li>
+        <li><b>Missing BR:</b> BR-25 vế "theo dõi" → <span class="decision">truy vấn SQL chạy tay</span>.</li>
+        <li><b>Open Question:</b> AC-02.9 → <span class="decision">ghi chú không phát sinh trong MVP</span>.</li>
+        <li><b>Improvements (7, đã duyệt):</b> hàm tra theo mã; nhãn trường tiếng Việt cho lỗi 400; đọc X mỗi lần; chỉ mục; mã không phải số ⇒ 404; ghi chú INV-5 trong ADR; test cho các quyết định Human không có AC.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="checkpoint">
+    <h4>Human checkpoint · Bước 5.2</h4>
+    <p class="approved">Đã duyệt · Nguyễn Kim Quý · 26/11/2026</p>
+    <ul>
+      <li><span>Mọi Requirement có ít nhất một component hỗ trợ.</span></li>
+      <li><span>Mọi Acceptance Criteria truy vết được tới thiết kế.</span></li>
+      <li><span>Không có Business Rule quan trọng bị bỏ sót.</span></li>
+      <li><span>Không có component hoặc API dư thừa.</span></li>
+      <li><span>Khoảng trống đã được xác nhận hoặc lên kế hoạch xử lý.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───── A2 · DELIVERABLE ───── -->
+<section class="step">
+  <div class="step-head"><span class="step-no">Deliverable</span><h3>Tổng hợp theo yêu cầu deliverable của Activity 2</h3></div>
+  <div class="grid2">
+    <div class="box">
+      <h4>1. Requirement Impact</h4>
+      <ul>
+        <li><b>3 module bị ảnh hưởng nhiều nhất:</b> quản lý slot (<code>slotService</code>, bảng <code>slots</code>, màn hình lịch làm việc) · lịch hẹn (<code>appointmentService</code>) · phần mới hoàn toàn (mục chờ, đề xuất, hết hạn).</li>
+        <li><b>Tái sử dụng:</b> đặt lịch và danh sách giờ trống (tự chặn slot đang giữ), xác nhận, auth, repository, unique index, khuôn test đồng thời. Không đổi bảng <code>slots</code>, không đổi 16 endpoint.</li>
+        <li><b>Bổ sung:</b> module <code>waitlistEngine</code>, 2 service, bộ quét hết hạn, 3 bảng, 11 endpoint mới, 2 màn hình.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>2. Architecture Decision</h4>
+      <ul>
+        <li><b>High-level:</b> route → service → <code>waitlistEngine</code> (module dùng chung, chạy trong giao dịch của service gọi nó) → repository → PostgreSQL; bộ quét hết hạn trong tiến trình app.</li>
+        <li><b>Vì sao chọn A:</b> slot được giữ ngay trong giao dịch hủy / tạo / mở lại, đúng nguyên văn BR-11; dùng đúng khuôn giao dịch + khóa dòng của hệ thống; ít thành phần nhất; điểm 3.98 so với 3.72 và 2.69.</li>
+        <li><b>Trade-off chấp nhận:</b> gắn chặt vào 3 endpoint cũ (giảm bằng SAVEPOINT, giới hạn chờ khóa, cờ tắt chức năng); ngoại lệ "service không gọi service" kèm ADR mới.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>3. Interaction Flow</h4>
+      <div class="flow">
+        <span class="tag">Hủy lịch</span><span class="arrow">→</span><span class="tag">Engine chọn ứng viên (BR-02 → 04, 13)</span><span class="arrow">→</span><span class="tag">Tạo đề xuất + giữ slot</span><span class="arrow">→</span><span class="tag">Bệnh nhân xem</span><span class="arrow">→</span><span class="tag">Chấp nhận → lịch <code>booked</code></span>
+      </div>
+      <p>Từ chối hoặc hết hạn thì engine chuyển người kế tiếp; hết ứng viên thì slot về đặt thường và staff thấy dấu "hết ứng viên".</p>
+    </div>
+    <div class="box">
+      <h4>4. AI Review Findings</h4>
+      <ul>
+        <li><b><code>now()</code> theo giao dịch</b> có thể nhận đề xuất quá hạn vài giây. <span class="decision">Đồng ý; dùng <code>clock_timestamp()</code>.</span></li>
+        <li><b>Engine lỗi thì sự kiện mất, staff không biết.</b> <span class="decision">Đồng ý; ghi dấu "cần xử lý tay".</span></li>
+        <li><b>Test file mới chạy song song đè DB.</b> <span class="decision">Đồng ý; chạy test tuần tự.</span></li>
+        <li><b>Bệnh nhân bỏ lỡ đề xuất (chỉ thông báo trong app).</b> <span class="decision">Chấp nhận rủi ro; thêm tải lại khi mở tab và huy hiệu.</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>5. AI Developer đã đủ ngữ cảnh chưa?</h4>
+      <ul>
+        <li><b>Đủ cho 5 story Must và 2 story Should (US-06, US-08):</b> luật và AC (Activity 1), hiện trạng cần giữ, kiến trúc và lý do, component và trách nhiệm, API và mã lỗi theo AC, luồng chính và ngoại lệ, dữ liệu, trạng thái, ràng buộc đồng thời, cấu hình, chiến lược test, rủi ro.</li>
+        <li><b>Cần bổ sung:</b> kiểm dữ liệu múi giờ trong image PostgreSQL khi Docker chạy; viết ADR-008, ADR-009 và cập nhật ADR-003 trước khi code; Q15 (ngưỡng thành công) vẫn chờ ban quản lý.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ PHỤ LỤC ═════════════════════════ -->
+<div class="appendix">
+  <h2>Phụ lục – Phân tích bổ sung</h2>
+  <p>Không thuộc câu hỏi chấm trực tiếp; bổ sung để Requirement Package đủ cho các bước sau (mọi story Must, và 2 story Should đã vào phạm vi WB-3, đều có AC).</p>
+</div>
+
+<section class="step">
+  <div class="step-head"><span class="step-no">Phụ lục A</span><h3>AC rút gọn cho các story Must / Should còn lại</h3></div>
+  <div class="table-wrap">
+    <table class="dense">
+      <thead><tr><th>AC ID</th><th>Loại</th><th>Given</th><th>When</th><th>Then</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="5">US-01 — Staff đưa bệnh nhân vào danh sách chờ</td></tr>
+        <tr><td class="id">AC-01.1</td><td><span class="chip yes">Happy</span></td><td>Nhi chưa có mục chờ Tim mạch</td><td>Staff thêm Nhi: Tim mạch, mức Khẩn, không chọn bác sĩ</td><td>Mục chờ của Nhi ở trạng thái <b>đang chờ</b>, ghi thời điểm vào danh sách và người thêm; hiện trong danh sách chờ của staff</td></tr>
+        <tr><td class="id">AC-01.2</td><td><span class="chip ai">Alternative</span></td><td>—</td><td>Staff thêm Nhi, chọn BS. Tuấn</td><td>Mục chờ ghi bác sĩ mong muốn là BS. Tuấn</td></tr>
+        <tr><td class="id">AC-01.3</td><td><span class="chip no">Exception</span></td><td>—</td><td>Thiếu chuyên khoa hoặc mức ưu tiên, hoặc mức ưu tiên ngoài 3 giá trị</td><td><b>400</b> với thông báo tiếng Việt chỉ rõ trường sai</td></tr>
+        <tr><td class="id">AC-01.4</td><td><span class="chip no">Exception</span></td><td>—</td><td>Chọn bác sĩ không thuộc chuyên khoa đã chọn, hoặc bệnh nhân/bác sĩ không tồn tại</td><td><b>400</b> (hoặc <b>404</b> khi không tồn tại); không tạo mục</td></tr>
+        <tr><td class="id">AC-01.5</td><td><span class="chip hotl">Conflict</span></td><td>Nhi đã có mục chờ Tim mạch đang hoạt động</td><td>Staff thêm Nhi vào Tim mạch lần nữa</td><td><b>409</b> ("Bệnh nhân đã có trong danh sách chờ chuyên khoa này")</td></tr>
+        <tr><td class="id">AC-01.6</td><td><span class="chip no">Exception</span></td><td>Người gọi là patient</td><td>Gọi thêm mục chờ</td><td><b>403</b></td></tr>
+        <tr><td class="id">AC-01.7</td><td><span class="chip ai">Alternative</span></td><td>Đang có slot Tim mạch trống, không có đề xuất</td><td>Staff thêm Nhi vào danh sách chờ</td><td><b>Không</b> tạo đề xuất; slot đang trống vẫn đặt bình thường được (không thuộc 3 sự kiện của BR-01)</td></tr>
+        <tr class="group"><td colspan="5">US-05 — Staff xem danh sách chờ và kết quả</td></tr>
+        <tr><td class="id">AC-05.1</td><td><span class="chip yes">Happy</span></td><td>Có mục chờ và đề xuất ở các trạng thái khác nhau</td><td>Staff mở danh sách chờ</td><td>Thấy mỗi mục: bệnh nhân, chuyên khoa, bác sĩ mong muốn, mức ưu tiên, thời điểm vào, trạng thái, và đề xuất gần nhất kèm trạng thái và hạn</td></tr>
+        <tr><td class="id">AC-05.2</td><td><span class="chip ai">Alternative</span></td><td>Slot S đã hết ứng viên</td><td>Staff xem</td><td>Slot S được đánh dấu "hết ứng viên", để staff biết có thể xử lý tay</td></tr>
+        <tr><td class="id">AC-05.3</td><td><span class="chip no">Exception</span></td><td>Người gọi là patient</td><td>Gọi danh sách chờ của staff</td><td><b>403</b></td></tr>
+        <tr class="group"><td colspan="5">US-06 — Staff đổi mức ưu tiên hoặc gỡ (Should, bổ sung 26/11/2026)</td></tr>
+        <tr><td class="id">AC-06.1</td><td><span class="chip yes">Happy</span></td><td>Nhi đang chờ Tim mạch, mức <b>Thường</b>, vào danh sách lúc 08:00</td><td>Staff đổi mức của Nhi thành <b>Khẩn</b></td><td>Mục chờ của Nhi mức Khẩn; thời điểm vào danh sách <b>vẫn là 08:00</b>; ghi người đổi và thời điểm đổi</td></tr>
+        <tr><td class="id">AC-06.2</td><td><span class="chip ai">Alternative</span></td><td>Huy (Cao, vào 07:00) và Nhi (Thường, vào 08:00) cùng chờ Tim mạch; staff đã đổi Nhi thành <b>Khẩn</b></td><td>Slot S trở nên khả dụng</td><td>Đề xuất gửi cho <b>Nhi</b></td></tr>
+        <tr><td class="id">AC-06.3</td><td><span class="chip ai">Alternative</span></td><td>Nhi có đề xuất đang chờ cho S</td><td>Staff đổi mức ưu tiên của Nhi</td><td>Đề xuất của Nhi <b>không đổi</b> (đổi ưu tiên không thuộc các trường hợp thu hồi của BR-15)</td></tr>
+        <tr><td class="id">AC-06.4</td><td><span class="chip yes">Happy</span></td><td>Nhi đang chờ Tim mạch, không có đề xuất</td><td>Staff gỡ Nhi khỏi danh sách chờ Tim mạch</td><td>Mục chờ của Nhi chuyển <b>đã gỡ</b>; Nhi không còn được xét cho slot Tim mạch</td></tr>
+        <tr><td class="id">AC-06.5</td><td><span class="chip ai">Alternative</span></td><td>Nhi có đề xuất đang chờ cho S; Huy cũng chờ Tim mạch</td><td>Staff gỡ Nhi</td><td>Đề xuất của Nhi chuyển <b>thu hồi</b>; Huy nhận đề xuất cho S</td></tr>
+        <tr><td class="id">AC-06.6</td><td><span class="chip no">Dữ liệu sai</span></td><td>—</td><td>Đổi mức ưu tiên sang giá trị ngoài 3 mức; hoặc thao tác trên mục chờ không tồn tại (mã không phải số)</td><td><b>400</b> với thông báo tiếng Việt chỉ rõ trường sai; hoặc <b>404</b>; không có gì thay đổi</td></tr>
+        <tr><td class="id">AC-06.7</td><td><span class="chip no">Exception</span></td><td>Mục chờ của Nhi đã <b>đáp ứng</b>, đã gỡ hoặc đã rời</td><td>Staff đổi ưu tiên hoặc gỡ mục đó</td><td><b>409</b> (mục chờ không còn hoạt động); không có gì thay đổi</td></tr>
+        <tr><td class="id">AC-06.8</td><td><span class="chip no">Exception</span></td><td>Người gọi là patient</td><td>Gọi đổi ưu tiên hoặc gỡ</td><td><b>403</b> ("Không đủ quyền")</td></tr>
+        <tr class="group"><td colspan="5">US-08 — Bệnh nhân xem mục chờ và tự rời (Should, bổ sung 26/11/2026)</td></tr>
+        <tr><td class="id">AC-08.1</td><td><span class="chip yes">Happy</span></td><td>Nhi có 1 mục đang chờ Tim mạch và 1 mục Da liễu đã đáp ứng</td><td>Nhi mở "Mục chờ của tôi"</td><td>Thấy từng mục: chuyên khoa, bác sĩ mong muốn, thời điểm vào, trạng thái; <b>không</b> thấy mức ưu tiên, vị trí trong hàng chờ hay bệnh nhân khác</td></tr>
+        <tr><td class="id">AC-08.2</td><td><span class="chip yes">Happy</span></td><td>Nhi đang chờ Tim mạch, không có đề xuất</td><td>Nhi rời danh sách chờ Tim mạch</td><td>Mục chờ chuyển <b>đã rời</b>; Nhi không còn được xét cho slot Tim mạch</td></tr>
+        <tr><td class="id">AC-08.3</td><td><span class="chip ai">Alternative</span></td><td>Nhi có đề xuất đang chờ cho S; Huy cũng chờ Tim mạch</td><td>Nhi rời danh sách chờ</td><td>Đề xuất của Nhi chuyển <b>thu hồi</b>; Huy nhận đề xuất cho S</td></tr>
+        <tr><td class="id">AC-08.4</td><td><span class="chip no">Exception</span></td><td>Mục chờ M thuộc Nhi</td><td><b>An</b> rời mục M</td><td><b>403</b> ("Không đủ quyền"); M không đổi</td></tr>
+        <tr><td class="id">AC-08.5</td><td><span class="chip no">Exception</span></td><td>—</td><td>Nhi rời một mục không tồn tại (mã không phải số); hoặc mục đã đáp ứng / đã rời / đã gỡ</td><td><b>404</b>; hoặc <b>409</b> (mục chờ không còn hoạt động); không có gì thay đổi</td></tr>
+        <tr><td class="id">AC-08.6</td><td><span class="chip no">Exception</span></td><td>Người gọi là staff</td><td>Gọi "Mục chờ của tôi" hoặc tự rời</td><td><b>403</b> ("Không đủ quyền")</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">AC của US-06, US-08 được bổ sung ngày 26/11/2026 theo quyết định ở Activity 2 (Bước 5.2, OQ-24): hai story Should này vào phạm vi WB-3 nên phải có AC trước khi hiện thực. Chỉ dùng luật đã chốt. <span class="decision">Đã duyệt · Nguyễn Kim Quý · 26/11/2026</span></p>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="step-no">Phụ lục B</span><h3>Requirement Context, Design Context dạng markdown và Spec-Kit</h3></div>
+  <p class="answer">Theo yêu cầu "Output của Activity 1 tổ chức dưới dạng file markdown", nội dung trang này được lưu thành đúng 6 file theo cấu trúc Requirement Context tại <code>medbook/bai-nop/day2/activity-1/</code>, làm đầu vào cho AI ở Activity 2. Requirement Clarification Log (Bước 2) nằm ở mục 1 của <code>BusinessRules.md</code>, vì đây là nguồn quyết định của các luật.</p>
+  <div class="tags">
+    <span class="tag">BusinessProblem.md</span><span class="tag">BusinessRules.md</span><span class="tag">UserStories.md</span><span class="tag">AcceptanceCriteria.md</span><span class="tag">RequirementReview.md</span><span class="tag">PrioritizedBacklog.md</span>
+  </div>
+  <p class="note">Spec-Kit (v0.16.2) đã được khởi tạo trong <code>medbook/</code>. Các lệnh tương ứng Activity 1 (<code>/speckit-constitution</code>, <code>/speckit-specify</code>, <code>/speckit-clarify</code>) chạy ở bước kế tiếp, với đầu vào là các file trên (Requirement Package đã được duyệt ngày 25/11/2026).</p>
+  <p class="answer">Output của Activity 2 lưu thành 6 file tại <code>medbook/bai-nop/day2/activity-2/</code>, mỗi bước một file, làm đầu vào cho WB-3:</p>
+  <div class="tags">
+    <span class="tag">01-ImpactAnalysis.md</span><span class="tag">02-ArchitectureAlternatives.md</span><span class="tag">03-ArchitectureDecision.md</span><span class="tag">04-ArchitectureBlueprint.md</span><span class="tag">05-1-SecurityReliabilityReview.md</span><span class="tag">05-2-RequirementTraceabilityReview.md</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Output cho Activity tiếp theo (WB-2)</th><th>Nằm ở</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Design Context</td><td><code>01</code> §1 (Task-specific Context) · <code>02</code> §2.1 (nền tảng chung)</td></tr>
+        <tr><td class="k">Architecture Decision</td><td><code>03</code> §5, §7</td></tr>
+        <tr><td class="k">Component Design</td><td><code>04</code> §1</td></tr>
+        <tr><td class="k">Interaction Flow</td><td><code>04</code> §3</td></tr>
+        <tr><td class="k">API &amp; Event Catalogue</td><td><code>04</code> §2</td></tr>
+        <tr><td class="k">Data Model</td><td><code>04</code> §4.1, §4.4, §4.5</td></tr>
+        <tr><td class="k">State Transition</td><td><code>04</code> §4.2, §4.3</td></tr>
+        <tr><td class="k">Security &amp; Reliability Review</td><td><code>05-1</code> (biện pháp đã đưa vào <code>04</code> §10)</td></tr>
+        <tr><td class="k">Requirement Traceability Review</td><td><code>05-2</code> (cải tiến đã đưa vào <code>04</code> §10.1)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
